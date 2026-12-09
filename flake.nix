@@ -58,8 +58,6 @@
           ];
           settings = pkgs.lib.importTOML ./treefmt.toml;
         };
-
-        packages.vm = self.nixosConfigurations.vm.config.system.build.images.iso;
       };
     };
 }
