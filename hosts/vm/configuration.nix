@@ -49,6 +49,10 @@
     virtualisation = {
       memorySize = 8000;
       cores = 4;
+      qemu = {
+        forceAccel = true;
+        options = [ "-cpu host" ];
+      };
     };
   };
 
