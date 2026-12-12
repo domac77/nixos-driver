@@ -7,6 +7,12 @@
     stylix = {
       enable = true;
       base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-hard.yaml";
+
+      image = builtins.fetchurl {
+        url = "https://raw.githubusercontent.com/domac77/wallpaper-collection/refs/heads/main/forest-2.jpg";
+        sha256 = "0lihk9kc1givn4fl3bhrjwizssplfpqnh826xha9jvzqg45c5b26";
+      };
+
       fonts = {
         serif = {
           package = pkgs.noto-fonts;

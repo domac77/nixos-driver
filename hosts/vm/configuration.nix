@@ -19,6 +19,7 @@
   networking.hostName = "nixos";
   nixpkgs.config.allowUnfree = true;
   services.udisks2.enable = true;
+  services.desktopManager.cosmic.enable = true;
 
   home-manager = {
     useGlobalPkgs = true;
