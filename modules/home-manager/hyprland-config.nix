@@ -9,7 +9,6 @@
       playerctl
       obsidian
       slurp
-      vesktop
       wl-clipboard
     ];
 
@@ -128,7 +127,7 @@
                 hl.exec_cmd("waybar")
                 hl.exec_cmd("swayosd-server")
                 hl.exec_cmd("[workspace 7 silent] obsidian")
-                hl.exec_cmd("[workspace 9 silent] vesktop -m")
+                hl.exec_cmd("[workspace 9 silent] discord")
               end
             '')
           ];
