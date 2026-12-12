@@ -39,13 +39,8 @@
           border_size = 2;
           col = {
             active_border = {
-              colors = [
-                "rgba(d8a657ee)"
-                "rgba(ea6962ee)"
-              ];
               angle = 45;
             };
-            inactive_border = "rgba(1d2021aa)";
           };
           resize_on_border = false;
           layout = "master";
@@ -62,7 +57,6 @@
             enabled = true;
             range = 4;
             render_power = 3;
-            color = "0xee1a1a1a";
           };
 
           blur = {
@@ -137,8 +131,8 @@
           "$mod, S, exec, firefox"
           # "$mod, C, exec, [workspace 5] ~/.local/bin/gemmaQ4chat.sh"
           # "$mod, C, exec, [workspace 5] firefox --new-window http://127.0.0.1:3000"
-          "$mod, O, exec, [workspace 7] obsidian"
-          "$mod, B, exec, [workspace 3] qutebrowser"
+          "$mod, O, exec, [workspace 7] ${pkgs.obsidian}/bin/obsidian"
+          "$mod, B, exec, [workspace 3] ${pkgs.qutebrowser}/bin/qutebrowser"
           "$mod, V, exec, alacritty --command htop"
           "$mod, P, exec, waybar-module-pomodoro toggle"
           "$mod SHIFT, P, exec, waybar-module-pomodoro reset"

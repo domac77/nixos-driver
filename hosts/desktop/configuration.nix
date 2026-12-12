@@ -55,8 +55,6 @@
 
       {
         home.packages = with pkgs; [
-          obsidian
-          # qutebrowser
           (writeShellScriptBin "servelocalqwencoder" ''
             missing=
             check() {
