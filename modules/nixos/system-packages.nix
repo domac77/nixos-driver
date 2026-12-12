@@ -5,6 +5,7 @@
       gcc
       git
       gnupg
+      htop
       libnotify
       neovim
       nix-prefetch-git
