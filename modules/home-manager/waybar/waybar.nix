@@ -98,7 +98,7 @@
           }
         ];
 
-        style = lib.fileContents ./waybar/style.css;
+        style = lib.fileContents ./style.css;
       };
     };
 }
