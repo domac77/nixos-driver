@@ -31,8 +31,8 @@
             ];
 
             clock = {
-              format = "   {:%I:%M}";
-              format-alt = "    {:%m/%d/%Y}";
+              format = " {:%I:%M}";
+              format-alt = " {:%m/%d/%Y}";
             };
 
             disk = {
@@ -66,8 +66,8 @@
               format-bluetooth = "{icon}󰂯 {volume}%";
               format-muted = "󰝟";
               format-icons.default = [
-                ""
-                ""
+                ""
+                ""
               ];
               on-click-right = "pavucontrol";
             };
@@ -76,13 +76,13 @@
               format = "{icon}";
               format-icons = {
                 "1" = "󰑴";
-                "2" = "";
-                "3" = "";
-                "4" = "󰙽";
-                "5" = "󰍩";
+                "2" = "";
+                "3" = "󰍩";
+                "4" = "󰑴";
+                "5" = "󰙽";
                 "6" = "";
-                "7" = " ";
-                "8" = "󰐕";
+                "7" = "";
+                "8" = "";
                 "9" = "󰐕";
               };
             };
