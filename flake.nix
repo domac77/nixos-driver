@@ -12,8 +12,8 @@
     pi.inputs.nixpkgs.follows = "nixpkgs";
 
     home-manager = {
-      # url = "github:nix-community/home-manager";
-      url = "github:domac77/home-manager/add-settings-option-swayosd";
+      url = "github:nix-community/home-manager";
+      # url = "github:domac77/home-manager/add-settings-option-swayosd";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
