@@ -2,6 +2,7 @@
   imports = [
     self.nixosModules.user-donny
     self.nixosModules.audio
+    self.nixosModules.audio-prod
     self.nixosModules.bluetooth
     self.nixosModules.experimental-features
     self.nixosModules.hyprland
