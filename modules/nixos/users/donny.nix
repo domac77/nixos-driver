@@ -7,6 +7,7 @@
         "audio"
         "docker"
         "input"
+        "kvm"
         "networkmanager"
         "render"
         "seat"
