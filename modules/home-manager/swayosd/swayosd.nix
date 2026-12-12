@@ -3,13 +3,13 @@
     services.swayosd = {
       enable = true;
       stylePath = ./style.css;
-      settings = {
-        server = {
-          show_percentage = true;
-          top_margin = 1.0;
-          playerctl_format = "";
-        };
-      };
     };
+
+    xdg.configFile."swayosd/config.toml" = ''
+      [server]
+      show_percentage = true
+      top_margin = 1.0
+      playerctl_format = ""
+    '';
   };
 }

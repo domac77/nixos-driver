@@ -282,16 +282,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1796615090,
-        "narHash": "sha256-UgHtfwYYv33sTm1ksnqLiFMcc4Hbnpyd6zL+5zsWytI=",
-        "owner": "domac77",
+        "lastModified": 1797038586,
+        "narHash": "sha256-BAeblF1vhRSieACIPO/f7nRQf3Sg+SjUnzUfTohkbkg=",
+        "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "2193378df824f0114fdb8841af38e0669da193ac",
+        "rev": "0b24159c6be524bdfa9f757e679c3d3f35cae85e",
         "type": "github"
       },
       "original": {
-        "owner": "domac77",
-        "ref": "add-settings-option-swayosd",
+        "owner": "nix-community",
         "repo": "home-manager",
         "type": "github"
       }
@@ -344,6 +343,26 @@
       "original": {
         "owner": "pfassina",
         "repo": "lazyvim-nix",
+        "type": "github"
+      }
+    },
+    "musnix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796172368,
+        "narHash": "sha256-q2EkieIm+aIHSPPFAoTdWichIOdN6XBlxJ/HY+cBuRA=",
+        "owner": "musnix",
+        "repo": "musnix",
+        "rev": "bd08173d4865aacb19f131bcdd6e159b1975716b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "musnix",
+        "repo": "musnix",
         "type": "github"
       }
     },
@@ -550,6 +569,7 @@
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "lazyvim": "lazyvim",
+        "musnix": "musnix",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs",
         "nur": "nur",
