@@ -1,15 +1,69 @@
 {
-  flake.homeModules.swayosd = {
-    services.swayosd = {
-      enable = true;
-      stylePath = ./style.css;
-    };
+  flake.homeModules.swayosd =
+    { config, ... }:
+    {
+      services.swayosd = {
+        enable = true;
+        stylePath = config.xdg.configFile."swayosd/style.css".source;
+      };
 
-    xdg.configFile."swayosd/config.toml".text = ''
-      [server]
-      show_percentage = true
-      top_margin = 1.0
-      playerctl_format = ""
-    '';
-  };
+      xdg.configFile = {
+        "swayosd/style.css".text = ''
+          window#osd {
+            border-radius: 10px;
+            /* border: 2px solid @outline; */
+            background: alpha(#282828, 0.75);
+            font-size: 11px;
+          }
+
+          window#osd #container {
+            margin: 6px;
+            padding: 2px;
+            background: transparent;
+          }
+
+          window#osd image {
+            -gtk-icon-transform: scale(0.7);
+          }
+
+          window#osd image,
+          window#osd label {
+            color: #d5c4a1;
+          }
+
+          window#osd progressbar:disabled,
+          window#osd image:disabled {
+            opacity: 0.5;
+          }
+
+          window#osd progressbar {
+            min-height: 6px;
+            border-radius: 999px;
+            background: transparent;
+            border: none;
+          }
+
+          window#osd trough {
+            min-height: inherit;
+            border-radius: inherit;
+            border: none;
+            background: alpha(#1d2021, 0.5);
+          }
+
+          window#osd progress {
+            min-height: inherit;
+            border-radius: inherit;
+            border: none;
+            background: #d5c4a1;
+          }
+        '';
+
+        "swayosd/config.toml".text = ''
+          [server]
+          show_percentage = true
+          top_margin = 1.0
+          playerctl_format = ""
+        '';
+      };
+    };
 }
