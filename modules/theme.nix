@@ -7,6 +7,7 @@
     stylix = {
       enable = true;
       base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-hard.yaml";
+      polarity = "dark";
 
       image = builtins.fetchurl {
         url = "https://raw.githubusercontent.com/domac77/wallpaper-collection/refs/heads/main/forest-2.jpg";
@@ -48,8 +49,12 @@
         enable = true;
         # autoEnable = false;
         targets.firefox = {
-          enable = true;
+          # enable = true;
           profileNames = [ "donny" ];
+          # `enable` alone only themes fonts + reader mode. The actual UI color
+          # theme is gated behind these sub-options (both default to false), so
+          # one of them must be turned on for Firefox to be themed.
+          colorTheme.enable = true;
         };
       };
     };

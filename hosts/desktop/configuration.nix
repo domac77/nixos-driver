@@ -90,4 +90,4 @@
   };
 
   system.stateVersion = "27.05";
-desktopconf}
+}
