@@ -324,6 +324,7 @@
           "extensions.autoDisableScopes" = 0;
           "browser.toolbars.bookmarks.visibility" = "never";
           "layout.css.devPixelsPerPx" = 0.75;
+          "general.autoScroll" = true;
         };
       };
     };
