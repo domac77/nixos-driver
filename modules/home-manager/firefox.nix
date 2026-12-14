@@ -27,19 +27,7 @@
 
               icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
               definedAliases = [ "@np" ];
-
-              brave = {
-                name = "brave";
-                urls = [
-                  {
-                    template = "https://search.brave.com/search?q={searchTerms}&source=web";
-                  }
-                ];
-              };
-            };
           };
-
-          default = "brave";
         };
         extensions = {
           force = true;
@@ -307,6 +295,7 @@
 
           # CUSTOM
           "extensions.autoDisableScopes" = 0;
+          "browser.toolbars.bookmarks.visibility" = "never";
         };
       };
     };
