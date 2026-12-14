@@ -69,6 +69,13 @@
                 "easylist"
                 "easyprivacy"
                 "easylist-annoyances"
+                "easylist-chat"
+                "fanboy-ai-suggestions"
+                "easylist-newsletters"
+                "easylist-notifications"
+                "fanboy-cookiemonster"
+                "ublock-cookies-easylist"
+                "ublock-annoyances"
                 "ublock-badlists"
                 "plowe-0"
               ];
