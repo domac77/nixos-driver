@@ -6,7 +6,26 @@
         name = "donny";
         isDefault = true;
         search = {
+          default = "brave";
           engines = {
+            brave = {
+              name = "Brave";
+              urls = [
+                {
+                  template = "https://search.brave.com/search";
+                  params = [
+                    {
+                      name = "q";
+                      value = "{searchTerms}";
+                    }
+                  ];
+                }
+              ];
+
+              iconUpdateURL = "https://api.search.brave.com/favicon.ico";
+              definedAliases = [ "@brave" ];
+            };
+
             nix-packages = {
               name = "Nix Packages";
               urls = [

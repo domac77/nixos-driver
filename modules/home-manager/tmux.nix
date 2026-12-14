@@ -18,6 +18,7 @@
         set -g terminal-overrides ',xterm-256color:Tc'
         set -g set-clipboard external
         set -g extended-keys on
+        set -g extended-keys format csi-u
 
         bind-key Q kill-session
       '';
