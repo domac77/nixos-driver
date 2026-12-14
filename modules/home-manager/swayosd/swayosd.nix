@@ -12,7 +12,7 @@
           window#osd {
             border-radius: 10px;
             /* border: 2px solid @outline; */
-            background: alpha(#282828, 0.75);
+            background: alpha(#${config.lib.stylix.colors.base01}, 0.75);
             font-size: 11px;
           }
 
@@ -28,7 +28,7 @@
 
           window#osd image,
           window#osd label {
-            color: #d5c4a1;
+            color: #${config.lib.stylix.colors.base00};
           }
 
           window#osd progressbar:disabled,
@@ -47,14 +47,14 @@
             min-height: inherit;
             border-radius: inherit;
             border: none;
-            background: alpha(#1d2021, 0.5);
+            background: alpha(#${config.lib.stylix.colors.base00}, 0.5);
           }
 
           window#osd progress {
             min-height: inherit;
             border-radius: inherit;
             border: none;
-            background: #d5c4a1;
+            background: #${config.lib.stylix.colors.base05};
           }
         '';
 
