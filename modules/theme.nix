@@ -42,5 +42,16 @@
         };
       };
     };
+
+    home-manager.users.donny = {
+      stylix = {
+        enable = true;
+        # autoEnable = false;
+        targets.firefox = {
+          enable = true;
+          profileNames = [ "donny" ];
+        };
+      };
+    };
   };
 }

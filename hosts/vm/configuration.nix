@@ -29,7 +29,6 @@
       self.homeModules.alacritty
       self.homeModules.firefox
       self.homeModules.git
-      self.homeModules.hyprland
       self.homeModules.lazygit
       self.homeModules.lazyvim
       self.homeModules.mako

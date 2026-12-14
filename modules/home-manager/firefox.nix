@@ -5,6 +5,42 @@
       profiles.donny = {
         name = "donny";
         isDefault = true;
+        search = {
+          engines = {
+            nix-packages = {
+              name = "Nix Packages";
+              urls = [
+                {
+                  template = "https://search.nixos.org/packages";
+                  params = [
+                    {
+                      name = "type";
+                      value = "packages";
+                    }
+                    {
+                      name = "query";
+                      value = "{searchTerms}";
+                    }
+                  ];
+                }
+              ];
+
+              icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
+              definedAliases = [ "@np" ];
+
+              brave = {
+                name = "brave";
+                urls = [
+                  {
+                    template = "https://search.brave.com/search?q={searchTerms}&source=web";
+                  }
+                ];
+              };
+            };
+          };
+
+          default = "brave";
+        };
         extensions = {
           force = true;
 
