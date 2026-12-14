@@ -16,8 +16,8 @@
       extraConfig = ''
         set -g default-terminal "tmux-256color"
         set -g terminal-overrides ',xterm-256color:Tc'
-
         set -g set-clipboard external
+        set -g extended-keys on
 
         bind-key Q kill-session
       '';
