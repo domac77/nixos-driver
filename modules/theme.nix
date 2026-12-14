@@ -14,6 +14,12 @@
         sha256 = "0lihk9kc1givn4fl3bhrjwizssplfpqnh826xha9jvzqg45c5b26";
       };
 
+      cursor = {
+        name = "Bibata-Modern-Classic";
+        package = pkgs.bibata-cursors;
+        size = 9;
+      };
+
       fonts = {
         serif = {
           package = pkgs.noto-fonts;
