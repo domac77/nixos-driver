@@ -14,12 +14,12 @@
     self.nixosModules.overlays
     self.nixosModules.printing
     self.nixosModules.recomp-launcher
-    self.nixosModules.sddm
     self.nixosModules.steam
     self.nixosModules.system-packages
     self.nixosModules.systemd-boot
-    self.nixosModules.theme
     self.nixosModules.xe-serve
+
+    self.nixosModules.gruvbox
 
     ./hardware-configuration.nix
   ];

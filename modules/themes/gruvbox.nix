@@ -1,7 +1,8 @@
 { inputs, ... }: {
-  flake.nixosModules.theme = { pkgs, ... }: {
+  flake.nixosModules.gruvbox = { pkgs, lib, ... }: {
     imports = [
       inputs.stylix.nixosModules.stylix
+      inputs.silentSDDM.nixosModules.default
     ];
 
     stylix = {
@@ -50,18 +51,39 @@
       };
     };
 
+    programs.silentSDDM = {
+      enable = true;
+      theme = "gruvbox";
+      settings = {
+        "LockScreen.Clock" = {
+          format = "h:m AP";
+        };
+      };
+    };
+
     home-manager.users.donny = {
       stylix = {
         enable = true;
-        # autoEnable = false;
         targets.firefox = {
-          # enable = true;
           profileNames = [ "donny" ];
-          # `enable` alone only themes fonts + reader mode. The actual UI color
-          # theme is gated behind these sub-options (both default to false), so
-          # one of them must be turned on for Firefox to be themed.
           colorTheme.enable = true;
         };
+      };
+
+      programs.lazyvim = {
+        plugins.colorscheme = ''
+          return {
+            { "ellisonleao/gruvbox.nvim", opts = {
+              contrast = "hard",
+            } },
+            {
+              "LazyVim/LazyVim",
+              opts = {
+                colorscheme = "gruvbox",
+              },
+            },
+          }
+        '';
       };
     };
   };

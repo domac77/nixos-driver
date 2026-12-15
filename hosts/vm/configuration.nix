@@ -7,11 +7,11 @@
     self.nixosModules.locale
     self.nixosModules.mimetypes
     self.nixosModules.overlays
-    self.nixosModules.sddm
     self.nixosModules.system-packages
     self.nixosModules.systemd-boot
-    self.nixosModules.theme
     self.nixosModules.user-donny
+
+    self.nixosModules.gruvbox
 
     ./hardware-configuration.nix
   ];
