@@ -1,11 +1,13 @@
 {
   flake.homeModules.swayosd =
-    { config, ... }:
+    { pkgs, config, ... }:
     {
-      services.swayosd = {
-        enable = true;
-        stylePath = config.xdg.configFile."swayosd/style.css".source;
-      };
+      # services.swayosd = {
+      #   enable = true;
+      #   stylePath = config.xdg.configFile."swayosd/style.css".source;
+      # };
+
+      home.packages = [ pkgs.swayosd ];
 
       xdg.configFile = {
         "swayosd/style.css".text = ''
@@ -28,7 +30,7 @@
 
           window#osd image,
           window#osd label {
-            color: #${config.lib.stylix.colors.base00};
+            color: #${config.lib.stylix.colors.base05};
           }
 
           window#osd progressbar:disabled,
