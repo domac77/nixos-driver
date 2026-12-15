@@ -45,7 +45,7 @@
         sizes = {
           applications = 11;
           terminal = 9;
-          desktop = 10;
+          desktop = 9;
           popups = 10;
         };
       };
@@ -64,9 +64,16 @@
     home-manager.users.donny = {
       stylix = {
         enable = true;
-        targets.firefox = {
-          profileNames = [ "donny" ];
-          colorTheme.enable = true;
+        targets = {
+          firefox = {
+            profileNames = [ "donny" ];
+            colorTheme.enable = true;
+          };
+
+          waybar = {
+            colors.enable = false;
+            fonts.enable = true;
+          };
         };
       };
 

@@ -1,6 +1,6 @@
 {
   flake.homeModules.waybar =
-    { pkgs, ... }:
+    { pkgs, config, ... }:
     {
       home.packages = with pkgs; [
         pavucontrol
@@ -94,51 +94,20 @@
           }
         ];
 
-        style = ''
+        style =
+        let
+          inherit (config.lib.stylix) colors;
+        in ''
           * {
-              border: none;
-              border-radius: 0px;
-              margin: 0px;
-              padding: 0px;
-              /* color: #ebdbb2; */
-              /* color: #282828; */
+            border: none;
+            border-radius: 0px;
+            margin: 0px;
+            padding: 0px;
+            color: #${colors.base05};
           }
 
-          /* #workspaces button { */
-          /*   box-shadow: none; */
-          /*   text-shadow: none; */
-          /*   padding: 0px; */
-          /*   border-radius: 13px; */
-          /*   border-color: #A020FF; */
-          /*   margin-top: 3px; */
-          /*   margin-bottom: 3px; */
-          /**/
-          /*   color: #f1f1f1; */
-          /*   animation: gradient_f 20s ease-in infinite; */
-          /*   transition: all 0.5s cubic-bezier(0.55, -0.68, 0.48, 1.682); */
-          /* } */
-          /**/
-          /* #workspaces button.active { */
-          /*   background: #4F2799; */
-          /*   color: #ffffff; */
-          /*   border-radius: 13px; */
-          /*   border-color: #A020FF; */
-          /*   border-radius: 18px 18px 18px 18px; */
-          /*   animation: gradient_f 20s ease-in infinite; */
-          /*   transition: all 0.3s cubic-bezier(0.55, -0.68, 0.48, 1.682); */
-          /* } */
-          /**/
-          /* #workspaces button:hover { */
-          /*   background: #d0ddd6; */
-          /*   color: #313244; */
-          /*   animation: gradient_f 20s ease-in infinite; */
-          /*   transition: all 0.5s cubic-bezier(0.55, -0.68, 0.48, 1.682); */
-          /* } */
-
           window#waybar {
-              /* background-color: rgba(0,0,0,0); */
-              font-family: JetBrainsMonoNerdFont;
-              font-size: 11.5px;
+            background-color: #${colors.base00};
           }
 
           #backlight,
@@ -150,20 +119,29 @@
           #tags,
           #custom-pomodoro,
           #window {
-              margin-right: 8px;
-              margin-left: 8px;
-              padding: 3px;
+            margin-right: 8px;
+            margin-left: 8px;
+            padding: 3px;
           }
 
           #battery,
           #network {
-              margin-right: 5px;
-              margin-left: 5px;
-              font-size: 14px;
+            margin-right: 5px;
+            margin-left: 5px;
+            font-size: 14px;
+          }
+
+          #workspaces button label {
+            color: #${colors.base05};
           }
 
           #workspaces button.active label {
-              font-size: 14.5px;
+            color: #${colors.base0A};
+          }
+
+          #workspaces button.empty label {
+            color: #${colors.base01};
+            font-size: ${toString (config.stylix.fonts.sizes.desktop + 1)};
           }
         '';
       };
