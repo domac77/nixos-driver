@@ -8,17 +8,19 @@
     nur.url = "github:nix-community/nur";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     recomp-launcher.url = "github:elripalda/RecompLauncher";
-    pi.url = "github:lukasl-dev/pi.nix";
-    pi.inputs.nixpkgs.follows = "nixpkgs";
 
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      # url = "github:domac77/home-manager/add-settings-option-swayosd";
+    devshell = {
+      url = "github:numtide/devshell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    stylix = {
-      url = "github:nix-community/stylix";
+    git-hooks = {
+      url = "github:cachix/git-hooks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    home-manager = {
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -37,41 +39,60 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    pi = {
+      url = "github:lukasl-dev/pi.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     silentSDDM = {
       url = "github:uiriansan/SilentSDDM";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    stylix = {
+      url = "github:nix-community/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+    };
   };
 
   outputs =
-    inputs@{ self, ... }:
-    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
+    inputs@{ flake-parts, git-hooks, home-manager, import-tree, nixpkgs, treefmt-nix, self, ... }:
+    flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
-        inputs.home-manager.flakeModules.home-manager
-        (inputs.import-tree ./modules)
+        ./shell.nix
+        git-hooks.flakeModule
+        treefmt-nix.flakeModule
+        home-manager.flakeModules.home-manager
+        (import-tree ./modules)
       ];
 
       systems = [ "x86_64-linux" ];
 
-      flake.nixosConfigurations = inputs.nixpkgs.lib.genAttrs [ "desktop" "vm" ] (
+      flake.nixosConfigurations = nixpkgs.lib.genAttrs [ "desktop" "vm" ] (
         name:
-        inputs.nixpkgs.lib.nixosSystem {
+        nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           specialArgs = { inherit inputs self; };
           modules = [
-            inputs.home-manager.nixosModules.home-manager
+            home-manager.nixosModules.home-manager
             ./hosts/${name}/configuration.nix
           ];
         }
       );
 
-      perSystem = { pkgs, ... }: {
-        formatter = pkgs.treefmt.withConfig {
-          runtimeInputs = with pkgs; [
-            nixfmt
-            deadnix
-          ];
-          settings = pkgs.lib.importTOML ./treefmt.toml;
+      perSystem = {
+        pre-commit.settings.hooks.treefmt.enable = true;
+
+        treefmt = {
+          projectRootFile = "flake.nix";
+          programs = {
+            nixfmt.enable = true;
+            deadnix.enable = true;
+          };
         };
       };
     };
