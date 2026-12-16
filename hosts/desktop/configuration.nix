@@ -22,6 +22,7 @@
 
     self.nixosModules.gruvbox
 
+    ../../disko/desktop-ephemeral.nix
     ./hardware-configuration.nix
   ];
 
