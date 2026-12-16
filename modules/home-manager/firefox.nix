@@ -1,4 +1,4 @@
-{ ... }: {
+{
   flake.homeModules.firefox = { pkgs, ... }: {
     programs.firefox = {
       enable = true;
@@ -6,8 +6,25 @@
         name = "donny";
         isDefault = true;
         search = {
-          default = "brave";
+          default = "searxng";
           engines = {
+            searxng = {
+              name = "SearXNG";
+              urls = [
+                {
+                  template = "http://127.0.0.1:8080/search";
+                  params = [
+                    {
+                      name = "q";
+                      value = "{searchTerms}";
+                    }
+                  ];
+                }
+              ];
+
+              definedAliases = [ "@sx" ];
+            };
+
             brave = {
               name = "Brave";
               urls = [

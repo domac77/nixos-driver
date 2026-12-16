@@ -7,6 +7,7 @@
     self.nixosModules.locale
     self.nixosModules.mimetypes
     self.nixosModules.overlays
+    self.nixosModules.searx
     self.nixosModules.system-packages
     self.nixosModules.systemd-boot
     self.nixosModules.user-donny

@@ -14,6 +14,7 @@
     self.nixosModules.overlays
     self.nixosModules.printing
     self.nixosModules.recomp-launcher
+    self.nixosModules.searx
     self.nixosModules.steam
     self.nixosModules.system-packages
     self.nixosModules.systemd-boot
