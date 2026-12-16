@@ -1,10 +1,14 @@
 {
-  flake.homeModules.user = { config, ... }: {
+  flake.homeModules.user = { config, lib, ... }: {
     home = {
       username = "donny";
       homeDirectory = "/home/donny";
       stateVersion = "26.11";
     };
+
+    home.activation.createModelsDir = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      mkdir -p ${config.home.homeDirectory}/models
+    '';
 
     xdg.userDirs = {
       enable = true;

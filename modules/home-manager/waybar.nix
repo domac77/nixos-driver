@@ -95,55 +95,56 @@
         ];
 
         style =
-        let
-          inherit (config.lib.stylix) colors;
-        in ''
-          * {
-            border: none;
-            border-radius: 0px;
-            margin: 0px;
-            padding: 0px;
-            color: #${colors.base05};
-          }
+          let
+            inherit (config.lib.stylix) colors;
+          in
+          ''
+            * {
+              border: none;
+              border-radius: 0px;
+              margin: 0px;
+              padding: 0px;
+              color: #${colors.base05};
+            }
 
-          window#waybar {
-            background-color: #${colors.base00};
-          }
+            window#waybar {
+              background-color: #${colors.base00};
+            }
 
-          #backlight,
-          #clock,
-          #disk,
-          #memory,
-          #pulseaudio,
-          #tray,
-          #tags,
-          #custom-pomodoro,
-          #window {
-            margin-right: 8px;
-            margin-left: 8px;
-            padding: 3px;
-          }
+            #backlight,
+            #clock,
+            #disk,
+            #memory,
+            #pulseaudio,
+            #tray,
+            #tags,
+            #custom-pomodoro,
+            #window {
+              margin-right: 8px;
+              margin-left: 8px;
+              padding: 3px;
+            }
 
-          #battery,
-          #network {
-            margin-right: 5px;
-            margin-left: 5px;
-            font-size: 14px;
-          }
+            #battery,
+            #network {
+              margin-right: 5px;
+              margin-left: 5px;
+              font-size: 14px;
+            }
 
-          #workspaces button label {
-            color: #${colors.base05};
-          }
+            #workspaces button label {
+              color: #${colors.base05};
+            }
 
-          #workspaces button.active label {
-            color: #${colors.base0A};
-          }
+            #workspaces button.active label {
+              color: #${colors.base0A};
+            }
 
-          #workspaces button.empty label {
-            color: #${colors.base01};
-            font-size: ${toString (config.stylix.fonts.sizes.desktop + 1)};
-          }
-        '';
+            #workspaces button.empty label {
+              color: #${colors.base01};
+              font-size: ${toString (config.stylix.fonts.sizes.desktop + 1)};
+            }
+          '';
       };
     };
 }

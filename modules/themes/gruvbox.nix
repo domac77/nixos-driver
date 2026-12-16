@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.nixosModules.gruvbox = { pkgs, lib, ... }: {
+  flake.nixosModules.gruvbox = { pkgs, ... }: {
     imports = [
       inputs.stylix.nixosModules.stylix
       inputs.silentSDDM.nixosModules.default
