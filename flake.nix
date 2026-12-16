@@ -60,7 +60,16 @@
   };
 
   outputs =
-    inputs@{ flake-parts, git-hooks, home-manager, import-tree, nixpkgs, treefmt-nix, self, ... }:
+    inputs@{
+      flake-parts,
+      git-hooks,
+      home-manager,
+      import-tree,
+      nixpkgs,
+      treefmt-nix,
+      self,
+      ...
+    }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
         ./shell.nix
