@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.nixosModules.preservation = {
+  flake.nixosModules.preservation = { utils, ... }: {
     imports = [
       inputs.preservation.nixosModules.default
     ];
