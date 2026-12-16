@@ -45,7 +45,7 @@
         sizes = {
           applications = 11;
           terminal = 9;
-          desktop = 9;
+          desktop = 11.5;
           popups = 10;
         };
       };
@@ -72,7 +72,7 @@
 
           waybar = {
             colors.enable = false;
-            fonts.enable = true;
+            fonts.enable = false;
           };
         };
       };

@@ -109,6 +109,8 @@
 
             window#waybar {
               background-color: #${colors.base00};
+              font-family: "${config.stylix.fonts.monospace.name}";
+              font-size: ${toString config.stylix.fonts.sizes.desktop}px;
             }
 
             #backlight,
@@ -129,7 +131,7 @@
             #network {
               margin-right: 5px;
               margin-left: 5px;
-              font-size: 14px;
+              font-size: ${toString (config.stylix.fonts.sizes.desktop + 2.5)}px;
             }
 
             #workspaces button label {
@@ -138,11 +140,11 @@
 
             #workspaces button.active label {
               color: #${colors.base0A};
+              font-size: ${toString (config.stylix.fonts.sizes.desktop + 3)}px;
             }
 
             #workspaces button.empty label {
               color: #${colors.base01};
-              font-size: ${toString (config.stylix.fonts.sizes.desktop + 1)};
             }
           '';
       };
