@@ -6,6 +6,7 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:denful/import-tree";
     nur.url = "github:nix-community/nur";
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     preservation.url = "github:nix-community/preservation";
     recomp-launcher.url = "github:elripalda/RecompLauncher";
