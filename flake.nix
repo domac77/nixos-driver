@@ -15,6 +15,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -62,6 +67,7 @@
 
   outputs =
     inputs@{
+      disko,
       flake-parts,
       git-hooks,
       home-manager,
@@ -90,7 +96,16 @@
           modules = [
             home-manager.nixosModules.home-manager
             ./hosts/${name}/configuration.nix
-          ];
+          ]
+          ++ (
+            if name == "desktop" then
+              [
+                disko.nixosModules.default
+                ./disko/desktop-ephemeral.nix
+              ]
+            else
+              [ ]
+          );
         }
       );
 
