@@ -111,18 +111,12 @@
                 };
 
                 "/persistent" = {
-                  mountOptions = [
-                    "subvol=persist"
-                    "noatime"
-                  ];
+                  mountOptions = [ "noatime" ];
                   mountpoint = "/persistent";
                 };
 
                 "/nix" = {
-                  mountOptions = [
-                    "subvol=nix"
-                    "noatime"
-                  ];
+                  mountOptions = [ "noatime" ];
                   mountpoint = "/nix";
                 };
               };
