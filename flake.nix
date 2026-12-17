@@ -99,7 +99,7 @@
             modules = [
               home-manager.nixosModules.home-manager
               disko.nixosModules.default
-              ./hosts/${name}/configuration.nix
+              ./hosts/${name}.nix
               self.diskoConfigurations.${if name == "desktop" then "desktop-ephemeral" else "vm"}
             ];
           }

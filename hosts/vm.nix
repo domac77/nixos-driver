@@ -13,8 +13,6 @@
     self.nixosModules.user-donny
 
     self.nixosModules.gruvbox
-
-    ./hardware-configuration.nix
   ];
 
   networking.hostName = "nixos";

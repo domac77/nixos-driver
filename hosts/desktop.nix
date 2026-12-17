@@ -21,8 +21,6 @@
     self.nixosModules.xe-serve
 
     self.nixosModules.gruvbox
-
-    ./hardware-configuration.nix
   ];
 
   networking.hostName = "nixos";

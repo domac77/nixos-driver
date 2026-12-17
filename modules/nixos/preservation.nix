@@ -43,7 +43,7 @@
       preserveAt."/persistent" = {
         directories = [
           "/var/lib/bluetooth"
-          "/var/lib/systemd/timers"
+          "/var/lib/flatpak"
           "/var/lib/systemd/coredump"
           "/var/lib/systemd/rfkill"
           "/var/lib/systemd/timers"
@@ -76,7 +76,6 @@
             "models"
             ".gnupg"
             ".ssh"
-            ".steam"
             ".vst"
             ".wine"
             ".config/mozilla"
@@ -84,9 +83,12 @@
             ".config/obs-studio"
             ".config/syncthing"
             ".local/share/direnv"
+            ".local/share/flatpak"
             ".local/share/nix"
+            ".local/share/xe-serve"
             ".local/share/Steam"
             ".local/state/nvim"
+            ".var/app"
           ];
 
           files = [
