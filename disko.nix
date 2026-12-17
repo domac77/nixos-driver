@@ -95,30 +95,28 @@
         };
       };
     };
-    lvm_vg = {
-      root_vg = {
-        type = "lvm_vg";
-        lvs = {
-          root = {
-            size = "100%FREE";
-            content = {
-              type = "btrfs";
-              extraArgs = [ "-f" ];
+    lvm_vg.root_vg = {
+      type = "lvm_vg";
+      lvs = {
+        root = {
+          size = "100%FREE";
+          content = {
+            type = "btrfs";
+            extraArgs = [ "-f" ];
 
-              subvolumes = {
-                "/root" = {
-                  mountpoint = "/";
-                };
+            subvolumes = {
+              "/root" = {
+                mountpoint = "/";
+              };
 
-                "/persistent" = {
-                  mountOptions = [ "noatime" ];
-                  mountpoint = "/persistent";
-                };
+              "/persistent" = {
+                mountOptions = [ "noatime" ];
+                mountpoint = "/persistent";
+              };
 
-                "/nix" = {
-                  mountOptions = [ "noatime" ];
-                  mountpoint = "/nix";
-                };
+              "/nix" = {
+                mountOptions = [ "noatime" ];
+                mountpoint = "/nix";
               };
             };
           };
