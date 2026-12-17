@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xe-serve";
-  version = "0.11.0";
+  version = "0.15.0";
 
   src = fetchFromGitHub {
     owner = "SergiioB";
     repo = "xe-serve";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-4+tgpoh0cwNLmdPD0x9//9EPisGZbZkVysuwxMUG60w=";
+    hash = "sha256-eOW2QAGIpJJ2CPWDgNgaYilbeM01u3HTR4d7MDLInXY=";
   };
 
   nativeBuildInputs = [ cmake ];
