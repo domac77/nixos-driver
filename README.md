@@ -12,9 +12,11 @@ Manages system services, packages, and dotfiles.
 - Boot into a Live ISO and connect to wifi
 - Open a terminal, type
 
-    sudo nix --extra-experimental-features "nix-command flakes" \\
-    run 'github:nix-community/disko/latest#disko-install' -- \\
-    --flake github:domac77/nixos-driver#desktop \\
-    --disk main /dev/nvme0n1
+```console
+sudo nix --extra-experimental-features "nix-command flakes" \
+run 'github:nix-community/disko/latest#disko-install' -- \
+--flake github:domac77/nixos-driver#desktop \
+--disk main /dev/nvme0n1
+```
 
 - Reboot
