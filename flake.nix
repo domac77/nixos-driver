@@ -62,6 +62,7 @@
 
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -80,34 +81,32 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
         ./shell.nix
+        disko.flakeModule
         git-hooks.flakeModule
         treefmt-nix.flakeModule
-        home-manager.flakeModules.home-manager
+        home-manager.flakeModules.default
         (import-tree ./modules)
       ];
 
       systems = [ "x86_64-linux" ];
 
-      flake.nixosConfigurations = nixpkgs.lib.genAttrs [ "desktop" "vm" ] (
-        name:
-        nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = { inherit inputs self; };
-          modules = [
-            home-manager.nixosModules.home-manager
-            ./hosts/${name}/configuration.nix
-          ]
-          ++ (
-            if name == "desktop" then
-              [
-                disko.nixosModules.default
-                ./disko/desktop-ephemeral.nix
-              ]
-            else
-              [ ]
-          );
-        }
-      );
+      flake = {
+        nixosConfigurations = nixpkgs.lib.genAttrs [ "desktop" "vm" ] (
+          name:
+          nixpkgs.lib.nixosSystem {
+            system = "x86_64-linux";
+            specialArgs = { inherit inputs self; };
+            modules = [
+              home-manager.nixosModules.home-manager
+              disko.nixosModules.default
+              ./hosts/${name}/configuration.nix
+              self.diskoConfigurations.${if name == "desktop" then "desktop-ephemeral" else "vm"}
+            ];
+          }
+        );
+
+        diskoConfigurations = import ./disko.nix;
+      };
 
       perSystem = {
         pre-commit.settings.hooks.treefmt.enable = true;
