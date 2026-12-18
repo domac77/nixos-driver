@@ -10,13 +10,15 @@ Manages system services, packages, and dotfiles.
 
 # Example installation
 - Boot into a Live ISO and connect to wifi
-- Open a terminal, type
+- Open a terminal, run the commands
 
 ```console
-sudo nix --extra-experimental-features "nix-command flakes" \
-run 'github:nix-community/disko/latest#disko-install' -- \
---flake github:domac77/nixos-driver#desktop \
---disk main /dev/nvme0n1
+$ sudo nix --extra-experimental-features "nix-command flakes" \
+    run github:nix-community/disko/latest --\
+    --mode disko \
+    --flake github:domac77/nixos-driver#desktop-ephemeral
+
+$ sudo nixos-install --flake github:domac77/nixos-driver#desktop
 ```
 
 - Reboot

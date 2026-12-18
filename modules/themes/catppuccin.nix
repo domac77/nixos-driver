@@ -10,9 +10,6 @@
       base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
       polarity = "dark";
 
-      # I think this breaks my system, so it's disabled
-      targets.console.enable = false;
-
       image = builtins.fetchurl {
         url = "https://raw.githubusercontent.com/zhichaoh/catppuccin-wallpapers/refs/heads/main/mandelbrot/mandelbrot_gap_maroon.png";
         sha256 = "0909r6hjz5ld6hb07sq9cjkpm9qzzssl19yp7vn6r6fhk0bgxv2x";
