@@ -17,16 +17,36 @@
       programs.noctalia = {
         enable = true;
         settings = {
+          accessibility.ui_scale = 0.85;
           bar = {
             order = [ "main" ];
             main = {
               thickness = 25;
+              label_source = "name";
               font_family = "JetBrainsMono Nerd Font";
               font_scale = 0.85;
+              start = [
+                "clock"
+                "launcher"
+                "active_window"
+              ];
+              center = [ "workspaces" ];
+              end = [
+                "media"
+                "tray"
+                "notifications"
+                "clipboard"
+                "network"
+                "bluetooth"
+                "volume"
+                "control-center"
+                "session"
+              ];
             };
           };
 
           widget = {
+            active_window.max_length = 520;
             clock.format = "{:%-I:%M %p}";
             workspaces = {
               style = "focus_hint";
