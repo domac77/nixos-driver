@@ -2,6 +2,7 @@
   flake.homeModules.firefox = { pkgs, ... }: {
     programs.firefox = {
       enable = true;
+      policies.ExtensionSettings."*".private_browsing = true;
       profiles.donny = {
         name = "donny";
         isDefault = true;
@@ -66,6 +67,7 @@
             };
           };
         };
+
         extensions = {
           force = true;
 
@@ -99,6 +101,7 @@
             };
           };
         };
+
         settings = {
           # https://github.com/yokoffing/Betterfox/blob/main/user.js
 
