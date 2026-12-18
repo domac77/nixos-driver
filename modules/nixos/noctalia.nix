@@ -27,7 +27,7 @@
           };
 
           widget = {
-            clock.format = "{:%I:%M} %p";
+            clock.format = "{:%-I:%M %p}";
             workspaces = {
               style = "focus_hint";
             };

@@ -1,7 +1,6 @@
 { inputs, ... }: {
   flake.nixosModules.gruvbox = { pkgs, config, ... }: {
     imports = [
-      inputs.noctalia.nixosModules.default
       inputs.stylix.nixosModules.stylix
       inputs.silentSDDM.nixosModules.default
     ];
@@ -65,16 +64,7 @@
       };
     };
 
-    programs.noctalia = {
-      enable = true;
-      recommendedServices.enable = true;
-    };
-
     home-manager.users.donny = {
-      imports = [
-        inputs.noctalia.homeModules.default
-      ];
-
       stylix = {
         enable = true;
         targets = {
@@ -95,7 +85,6 @@
       };
 
       programs.noctalia = {
-        enable = true;
         settings = {
           theme = {
             mode = "dark";
@@ -106,22 +95,6 @@
           wallpaper = {
             enabled = true;
             default.path = "${config.stylix.image}";
-          };
-
-          bar = {
-            order = [ "main" ];
-            main = {
-              thickness = 25;
-              font_family = "JetBrainsMono Nerd Font";
-              font_scale = 0.85;
-            };
-          };
-
-          widget = {
-            clock.format = "{:%I:%M} %p";
-            workspaces = {
-              style = "focus_hint";
-            };
           };
         };
       };
