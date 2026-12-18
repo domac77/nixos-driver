@@ -44,7 +44,10 @@
           	layout = "floating",
           })
         '';
-        settings = {
+        settings =
+        let
+          inherit (lib.generators) mkLuaInline;
+        in {
           mod._var = "SUPER";
           terminal._var = "alacritty";
           fileManager._var = "dolphin";
@@ -168,11 +171,7 @@
             }
           ];
 
-          bind =
-            let
-              inherit (lib.generators) mkLuaInline;
-            in
-            [
+          bind = [
               {
                 _args = [
                   (mkLuaInline "mod .. \" + RETURN\"")
@@ -211,10 +210,17 @@
               }
               {
                 _args = [
-                  (mkLuaInline "mod .. \" + R\"")
+                  (mkLuaInline "mod .. \" + SPACE\"")
                   (mkLuaInline "hl.dsp.exec_cmd(ipc .. \" panel-toggle launcher\")")
                 ];
               }
+              # {
+              #   _args = [
+              #     (mkLuaInline "mod .. \" + Super_L\"")
+              #     (mkLuaInline "hl.dsp.exec_cmd(ipc .. \" panel-toggle launcher\")")
+              #     (mkLuaInline "{ release = true }")
+              #   ];
+              # }
               {
                 _args = [
                   (mkLuaInline "mod .. \" + comma\"")
@@ -277,35 +283,8 @@
               }
               {
                 _args = [
-                  (mkLuaInline "mod .. \" + SHIFT + K\"")
-                  (mkLuaInline "hl.dsp.window.swap({ direction = \"up\" })")
-                ];
-              }
-              {
-                _args = [
-                  (mkLuaInline "mod .. \" + SHIFT + J\"")
-                  (mkLuaInline "hl.dsp.window.swap({ direction = \"down\" })")
-                ];
-              }
-              {
-                _args = [
-                  (mkLuaInline "mod .. \" + CTRL + H\"")
-                  (mkLuaInline "hl.dsp.window.resize({ x = -100, y = 0, relative = true })")
-                  { repeating = true; }
-                ];
-              }
-              {
-                _args = [
-                  (mkLuaInline "mod .. \" + CTRL + L\"")
-                  (mkLuaInline "hl.dsp.window.resize({ x = 100, y = 0, relative = true })")
-                  { repeating = true; }
-                ];
-              }
-              {
-                _args = [
-                  (mkLuaInline "mod .. \" + CTRL + K\"")
-                  (mkLuaInline "hl.dsp.window.resize({ x = 0, y = -100, relative = true })")
-                  { repeating = true; }
+                  (mkLuaInline "mod .. \" + R\"")
+                  (mkLuaInline "hl.dsp.submap(\"resize\")")
                 ];
               }
               {
@@ -423,26 +402,8 @@
               # }
               {
                 _args = [
-                  (mkLuaInline "mod .. \" + S\"")
-                  (mkLuaInline "hl.dsp.exec_cmd(\"firefox\")")
-                ];
-              }
-              {
-                _args = [
-                  (mkLuaInline "mod .. \" + O\"")
-                  (mkLuaInline "hl.dsp.exec_cmd(\"[workspace 7] obsidian\")")
-                ];
-              }
-              {
-                _args = [
-                  (mkLuaInline "mod .. \" + B\"")
-                  (mkLuaInline "hl.dsp.exec_cmd(\"[workspace 3] qutebrowser\")")
-                ];
-              }
-              {
-                _args = [
-                  (mkLuaInline "mod .. \" + V\"")
-                  (mkLuaInline "hl.dsp.exec_cmd(\"alacritty --command htop\")")
+                  (mkLuaInline "mod .. \" + A\"")
+                  (mkLuaInline "hl.dsp.submap(\"launch\")")
                 ];
               }
               {
@@ -486,6 +447,64 @@
                 ]
               ) 9
             ));
+
+          define_submap = [
+            {
+              _args = [
+                "resize"
+                (mkLuaInline ''
+                  function()
+                    hl.bind("l", hl.dsp.window.resize({ x = 10, y = 0, relative = true }), { repeating = true })
+                    hl.bind("h", hl.dsp.window.resize({ x = -10, y = 0, relative = true }), { repeating = true })
+                    hl.bind("escape", hl.dsp.submap("reset"))
+                  end
+                '')
+              ];
+            }
+            {
+              _args = [
+                "launch"
+                (mkLuaInline ''
+                  function()
+                    hl.bind("b", function()
+                      hl.dispatch(hl.dsp.exec_cmd("qutebrowser"))
+                      hl.dispatch(hl.dsp.submap("reset"))
+                    end)
+
+                    hl.bind("d", function()
+                      hl.dispatch(hl.dsp.exec_cmd("discord"))
+                      hl.dispatch(hl.dsp.submap("reset"))
+                    end)
+
+                    hl.bind("g", function()
+                      hl.dispatch(hl.dsp.exec_cmd("[workspace 6] steam"))
+                      hl.dispatch(hl.dsp.submap("reset"))
+                    end)
+
+                    hl.bind("o", function()
+                      hl.dispatch(hl.dsp.exec_cmd("[workspace 7] obsidian"))
+                      hl.dispatch(hl.dsp.submap("reset"))
+                    end)
+
+                    hl.bind("p", function()
+                      hl.dispatch(hl.dsp.exec_cmd("firefox https://search.nixos.org/packages?channel=unstable"))
+                      hl.dispatch(hl.dsp.submap("reset"))
+                    end)
+
+                    hl.bind("s", function()
+                      hl.dispatch(hl.dsp.exec_cmd("firefox"))
+                      hl.dispatch(hl.dsp.submap("reset"))
+                    end)
+
+                    hl.bind("v", function()
+                      hl.dispatch(hl.dsp.exec_cmd("alacritty --command htop"))
+                      hl.dispatch(hl.dsp.submap("reset"))
+                    end)
+                  end
+                '')
+              ];
+            }
+          ];
         };
       };
     };

@@ -18,7 +18,7 @@
       cursor = {
         name = "Mocha Dark";
         package = pkgs.catppuccin-cursors.mochaDark;
-        size = 9;
+        size = 7;
       };
 
       fonts = {

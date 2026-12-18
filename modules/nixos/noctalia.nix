@@ -24,7 +24,9 @@
               thickness = 25;
               label_source = "name";
               font_family = "JetBrainsMono Nerd Font";
-              font_scale = 0.85;
+              scale = 0.85;
+              background_opacity = 0.7;
+              compositor_blur = true;
               start = [
                 "clock"
                 "launcher"
@@ -49,7 +51,7 @@
             active_window.max_length = 520;
             clock.format = "{:%-I:%M %p}";
             workspaces = {
-              style = "focus_hint";
+              style = "regular";
             };
           };
         };
