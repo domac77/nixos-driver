@@ -4,7 +4,7 @@
     self.nixosModules.audio
     self.nixosModules.audio-prod
     self.nixosModules.bluetooth
-    self.nixosModules.cachyos-kernel
+    # self.nixosModules.cachyos-kernel
     self.nixosModules.experimental-features
     self.nixosModules.hyprland
     self.nixosModules.intel-graphics
@@ -12,6 +12,7 @@
     self.nixosModules.locale
     self.nixosModules.mimetypes
     self.nixosModules.networking
+    self.nixosModules.noctalia
     self.nixosModules.overlays
     self.nixosModules.printing
     self.nixosModules.recomp-launcher
@@ -21,7 +22,8 @@
     self.nixosModules.systemd-boot
     self.nixosModules.xe-serve
 
-    self.nixosModules.gruvbox
+    # self.nixosModules.gruvbox
+    self.nixosModules.catppuccin
   ];
 
   networking.hostName = "nixos";
@@ -40,15 +42,15 @@
       self.homeModules.git
       self.homeModules.lazygit
       self.homeModules.lazyvim
-      self.homeModules.mako
+      # self.homeModules.mako
       self.homeModules.mpv
       self.homeModules.nushell
       self.homeModules.pi
-      self.homeModules.rofi
+      # self.homeModules.rofi
       self.homeModules.swayosd
       self.homeModules.tmux
       self.homeModules.user
-      self.homeModules.waybar
+      # self.homeModules.waybar
       self.homeModules.yazi
       self.homeModules.zathura
       self.homeModules.zsh

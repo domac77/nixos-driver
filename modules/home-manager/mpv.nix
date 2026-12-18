@@ -1,5 +1,7 @@
 {
   flake.homeModules.mpv = { pkgs, ... }: {
+    home.packages = [ pkgs.yt-dlp ];
+
     programs.mpv = {
       enable = true;
 

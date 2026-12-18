@@ -48,7 +48,8 @@
           mod._var = "SUPER";
           terminal._var = "alacritty";
           fileManager._var = "dolphin";
-          menu._var = "rofi -show drun";
+          # menu._var = "rofi -show drun";
+          ipc._var = "noctalia msg";
 
           config = {
             general = {
@@ -77,8 +78,9 @@
 
               blur = {
                 enabled = true;
+                xray = true;
                 size = 3;
-                passes = 1;
+                passes = 2;
                 vibrancy = 0.1696;
               };
             };
@@ -137,14 +139,34 @@
               "hyprland.start"
               (lib.generators.mkLuaInline ''
                 function()
-                  hl.exec_cmd("waybar")
-                  hl.exec_cmd("swayosd-server")
+                  hl.exec_cmd("noctalia")
                   hl.exec_cmd("[workspace 7 silent] obsidian")
                   hl.exec_cmd("[workspace 9 silent] discord")
                 end
               '')
             ];
           };
+
+          window_rule = {
+            match.class = "dev.noctalia.Noctalia";
+            float = true;
+            size = "monitor_w*0.5625 monitor_h*0.85";
+          };
+
+          layer_rule = [
+            {
+              name = "noctalia-no-anim";
+              match.namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$";
+              no_anim = true;
+            }
+            {
+              name = "noctalia-blur";
+              match.namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$";
+              ignore_alpha = 0.5;
+              blur = true;
+              blur_popups = true;
+            }
+          ];
 
           bind =
             let
@@ -190,7 +212,31 @@
               {
                 _args = [
                   (mkLuaInline "mod .. \" + R\"")
-                  (mkLuaInline "hl.dsp.exec_cmd(menu)")
+                  (mkLuaInline "hl.dsp.exec_cmd(ipc .. \" panel-toggle launcher\")")
+                ];
+              }
+              {
+                _args = [
+                  (mkLuaInline "mod .. \" + comma\"")
+                  (mkLuaInline "hl.dsp.exec_cmd(ipc .. \" panel-toggle launcher\")")
+                ];
+              }
+              {
+                _args = [
+                  (mkLuaInline "\"ALT + Tab\"")
+                  (mkLuaInline "hl.dsp.exec_cmd(ipc .. \" window-switcher hold\")")
+                ];
+              }
+              {
+                _args = [
+                  (mkLuaInline "\"ALT + SHIFT + Tab\"")
+                  (mkLuaInline "hl.dsp.exec_cmd(ipc .. \" window-switcher hold reverse\")")
+                ];
+              }
+              {
+                _args = [
+                  (mkLuaInline "\"PRINT\"")
+                  (mkLuaInline "hl.dsp.exec_cmd(\"noctalia msg screenshot-region\")")
                 ];
               }
               {
@@ -310,7 +356,7 @@
               {
                 _args = [
                   "XF86AudioRaiseVolume"
-                  (mkLuaInline "hl.dsp.exec_cmd(\"swayosd-client --output-volume 1\")")
+                  (mkLuaInline "hl.dsp.exec_cmd(ipc .. \" volume-up 1\")")
                   {
                     locked = true;
                     repeating = true;
@@ -320,7 +366,7 @@
               {
                 _args = [
                   "XF86AudioLowerVolume"
-                  (mkLuaInline "hl.dsp.exec_cmd(\"swayosd-client --output-volume -1\")")
+                  (mkLuaInline "hl.dsp.exec_cmd(ipc .. \" volume-down 1\")")
                   {
                     locked = true;
                     repeating = true;
@@ -330,51 +376,51 @@
               {
                 _args = [
                   "XF86AudioMute"
-                  (mkLuaInline "hl.dsp.exec_cmd(\"swayosd-client --output-volume mute-toggle\")")
+                  (mkLuaInline "hl.dsp.exec_cmd(ipc .. \" volume-mute\")")
                   {
                     locked = true;
                     repeating = true;
                   }
                 ];
               }
-              {
-                _args = [
-                  "XF86AudioMicMute"
-                  (mkLuaInline "hl.dsp.exec_cmd(\"swayosd-client --input-volume mute-toggle\")")
-                  {
-                    locked = true;
-                    repeating = true;
-                  }
-                ];
-              }
-              {
-                _args = [
-                  "XF86AudioNext"
-                  (mkLuaInline "hl.dsp.exec_cmd(\"swayosd-client --playerctl next)\")")
-                  { locked = true; }
-                ];
-              }
-              {
-                _args = [
-                  "XF86AudioPause"
-                  (mkLuaInline "hl.dsp.exec_cmd(\"swayosd-client --playerctl play-pause)\")")
-                  { locked = true; }
-                ];
-              }
-              {
-                _args = [
-                  "XF86AudioPlay"
-                  (mkLuaInline "hl.dsp.exec_cmd(\"swayosd-client --playerctl play-pause)\")")
-                  { locked = true; }
-                ];
-              }
-              {
-                _args = [
-                  "XF86AudioPrev"
-                  (mkLuaInline "hl.dsp.exec_cmd(\"swayosd-client --playerctl prev)\")")
-                  { locked = true; }
-                ];
-              }
+              # {
+              #   _args = [
+              #     "XF86AudioMicMute"
+              #     (mkLuaInline "hl.dsp.exec_cmd(\"swayosd-client --input-volume mute-toggle\")")
+              #     {
+              #       locked = true;
+              #       repeating = true;
+              #     }
+              #   ];
+              # }
+              # {
+              #   _args = [
+              #     "XF86AudioNext"
+              #     (mkLuaInline "hl.dsp.exec_cmd(\"swayosd-client --playerctl next)\")")
+              #     { locked = true; }
+              #   ];
+              # }
+              # {
+              #   _args = [
+              #     "XF86AudioPause"
+              #     (mkLuaInline "hl.dsp.exec_cmd(\"swayosd-client --playerctl play-pause)\")")
+              #     { locked = true; }
+              #   ];
+              # }
+              # {
+              #   _args = [
+              #     "XF86AudioPlay"
+              #     (mkLuaInline "hl.dsp.exec_cmd(\"swayosd-client --playerctl play-pause)\")")
+              #     { locked = true; }
+              #   ];
+              # }
+              # {
+              #   _args = [
+              #     "XF86AudioPrev"
+              #     (mkLuaInline "hl.dsp.exec_cmd(\"swayosd-client --playerctl prev)\")")
+              #     { locked = true; }
+              #   ];
+              # }
               {
                 _args = [
                   (mkLuaInline "mod .. \" + S\"")

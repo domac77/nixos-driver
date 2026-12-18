@@ -46,6 +46,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     pi = {
       url = "github:lukasl-dev/pi.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -101,7 +106,7 @@
               home-manager.nixosModules.home-manager
               disko.nixosModules.default
               ./hosts/${name}.nix
-              self.diskoConfigurations.${if name == "desktop" then "desktop-ephemeral" else "vm"}
+              self.diskoConfigurations.${name}
             ];
           }
         );

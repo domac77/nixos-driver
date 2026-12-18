@@ -1,5 +1,7 @@
 {
   flake.nixosModules.intel-graphics = { pkgs, ... }: {
+    boot.kernelPackages = pkgs.linuxPackages_latest;
+    hardware.enableRedistributableFirmware = true;
     hardware.graphics = {
       enable = true;
       enable32Bit = true;
@@ -8,6 +10,12 @@
         intel-compute-runtime
         vpl-gpu-rt
       ];
+    };
+
+    services.xserver.videoDrivers = [ "modesetting" ];
+
+    environment.sessionVariables = {
+      LIBVA_DRIVER_NAME = "iHD";
     };
   };
 }
