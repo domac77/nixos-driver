@@ -44,6 +44,7 @@
       self.homeModules.lazyvim
       # self.homeModules.mako
       self.homeModules.mpv
+      self.homeModules.nixcord
       self.homeModules.nushell
       self.homeModules.pi
       # self.homeModules.rofi
