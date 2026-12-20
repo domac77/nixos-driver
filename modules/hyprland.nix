@@ -18,7 +18,6 @@
         grim
         imv
         pavucontrol
-        playerctl
         obsidian
         slurp
         wl-clipboard
@@ -387,34 +386,34 @@
               #     }
               #   ];
               # }
-              # {
-              #   _args = [
-              #     "XF86AudioNext"
-              #     (mkLuaInline "hl.dsp.exec_cmd(\"swayosd-client --playerctl next)\")")
-              #     { locked = true; }
-              #   ];
-              # }
-              # {
-              #   _args = [
-              #     "XF86AudioPause"
-              #     (mkLuaInline "hl.dsp.exec_cmd(\"swayosd-client --playerctl play-pause)\")")
-              #     { locked = true; }
-              #   ];
-              # }
-              # {
-              #   _args = [
-              #     "XF86AudioPlay"
-              #     (mkLuaInline "hl.dsp.exec_cmd(\"swayosd-client --playerctl play-pause)\")")
-              #     { locked = true; }
-              #   ];
-              # }
-              # {
-              #   _args = [
-              #     "XF86AudioPrev"
-              #     (mkLuaInline "hl.dsp.exec_cmd(\"swayosd-client --playerctl prev)\")")
-              #     { locked = true; }
-              #   ];
-              # }
+              {
+                _args = [
+                  "XF86AudioNext"
+                  (mkLuaInline "hl.dsp.exec_cmd(\"noctalia msg media next)\")")
+                  { locked = true; }
+                ];
+              }
+              {
+                _args = [
+                  "XF86AudioPause"
+                  (mkLuaInline "hl.dsp.exec_cmd(\"noctalia msg media toggle\")")
+                  { locked = true; }
+                ];
+              }
+              {
+                _args = [
+                  "XF86AudioPlay"
+                  (mkLuaInline "hl.dsp.exec_cmd(\"noctalia msg media toggle\")")
+                  { locked = true; }
+                ];
+              }
+              {
+                _args = [
+                  "XF86AudioPrev"
+                  (mkLuaInline "hl.dsp.exec_cmd(\"noctalia msg media previous\")")
+                  { locked = true; }
+                ];
+              }
               {
                 _args = [
                   (mkLuaInline "mod .. \" + A\"")
