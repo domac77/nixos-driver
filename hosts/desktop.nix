@@ -4,7 +4,7 @@
     self.nixosModules.audio
     self.nixosModules.audio-prod
     self.nixosModules.bluetooth
-    # self.nixosModules.cachyos-kernel
+    self.nixosModules.cachyos-kernel
     self.nixosModules.experimental-features
     self.nixosModules.fhs
     self.nixosModules.hyprland
