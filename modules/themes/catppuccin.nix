@@ -7,6 +7,8 @@
 
     stylix = {
       enable = true;
+      #TODO: Remove this at some time...
+      enableReleaseChecks = false;
       base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
       polarity = "dark";
 
