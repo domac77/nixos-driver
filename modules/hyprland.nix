@@ -28,25 +28,20 @@
       wayland.windowManager.hyprland = {
         enable = true;
         systemd.enable = false;
-        extraConfig = ''
-          for i = 1, 9 do
-          	local key = i
-          	hl.workspace_rule({
-          		workspace = i,
-          		persistent = true,
-          		default = false,
-          	})
-          end
-
-          hl.workspace_rule({
-          	workspace = "special:scratchpad",
-          	default = false,
-          	layout = "floating",
-          })
-        '';
         settings =
         let
           inherit (lib.generators) mkLuaInline;
+          workspaceNames = [
+            "name:"
+            "name:"
+            "name:󰍩"
+            "name:󰑴"
+            "name:󰙽"
+            "name:"
+            "name:"
+            "name:"
+            "name:󰐕"
+          ];
         in {
           mod._var = "SUPER";
           terminal._var = "alacritty";
@@ -143,8 +138,9 @@
               (lib.generators.mkLuaInline ''
                 function()
                   hl.exec_cmd("noctalia")
-                  hl.exec_cmd("[workspace 7 silent] obsidian")
-                  hl.exec_cmd("[workspace 9 silent] discord")
+                  hl.exec_cmd("[workspace  silent] obsidian")
+                  -- hl.exec_cmd("[workspace 󰐕 silent] discord")
+                  -- hl.dispatch(hl.dsp.focus({ workspace = "name:" }))
                 end
               '')
             ];
@@ -155,6 +151,18 @@
             float = true;
             size = "monitor_w*0.5625 monitor_h*0.85";
           };
+
+          workspace_rule = (builtins.map (workspace: {
+            inherit workspace;
+            persistent = true;
+            default = true;
+          }) (lib.lists.reverseList workspaceNames)) ++ [
+            {
+              workspace = "special:scratchpad";
+              default = false;
+              layout = "floating";
+            }
+          ];
 
           layer_rule = [
             {
@@ -283,15 +291,20 @@
               }
               {
                 _args = [
-                  (mkLuaInline "mod .. \" + R\"")
-                  (mkLuaInline "hl.dsp.submap(\"resize\")")
+                  (mkLuaInline "mod .. \" + SHIFT + J\"")
+                  (mkLuaInline "hl.dsp.window.swap({ direction = \"down\" })")
                 ];
               }
               {
                 _args = [
-                  (mkLuaInline "mod .. \" + SHIFT + J\"")
-                  (mkLuaInline "hl.dsp.window.resize({ x = 0, y = 100, relative = true })")
-                  { repeating = true; }
+                  (mkLuaInline "mod .. \" + SHIFT + K\"")
+                  (mkLuaInline "hl.dsp.window.swap({ direction = \"up\" })")
+                ];
+              }
+              {
+                _args = [
+                  (mkLuaInline "mod .. \" + R\"")
+                  (mkLuaInline "hl.dsp.submap(\"resize\")")
                 ];
               }
               {
@@ -418,35 +431,26 @@
                   (mkLuaInline "hl.dsp.exec_cmd(\"waybar-module-pomodoro reset\")")
                 ];
               }
+              # {
+              #   _args = [
+              #     (mkLuaInline "mod .. \" + CTRL + W\"")
+              #     (mkLuaInline "hl.dsp.exec_cmd(\"killall waybar && waybar\")")
+              #   ];
+              # }
+            ] ++ (builtins.concatLists (lib.imap1 (i: v: [
               {
                 _args = [
-                  (mkLuaInline "mod .. \" + CTRL + W\"")
-                  (mkLuaInline "hl.dsp.exec_cmd(\"killall waybar && waybar\")")
+                  (mkLuaInline "mod .. \" + ${toString i}\"")
+                  (mkLuaInline "hl.dsp.focus({ workspace = \"${v}\" })")
                 ];
               }
-            ]
-            ++ (builtins.concatLists (
-              builtins.genList (
-                i:
-                let
-                  ws = lib.mod (i + 1) 10;
-                in
-                [
-                  {
-                    _args = [
-                      (mkLuaInline "mod .. \" + \" .. ${toString ws}")
-                      (mkLuaInline "hl.dsp.focus({ workspace = ${toString (i + 1)} })")
-                    ];
-                  }
-                  {
-                    _args = [
-                      (mkLuaInline "mod .. \" + SHIFT + \" .. ${toString ws}")
-                      (mkLuaInline "hl.dsp.window.move({ workspace = ${toString (i + 1)}, follow = false })")
-                    ];
-                  }
-                ]
-              ) 9
-            ));
+              {
+                _args = [
+                  (mkLuaInline "mod .. \" + SHIFT + \" .. ${toString i}")
+                  (mkLuaInline "hl.dsp.window.move({ workspace = \"${v}\", follow = false })")
+                ];
+              }
+            ]) workspaceNames));
 
           define_submap = [
             {
@@ -477,12 +481,12 @@
                     end)
 
                     hl.bind("g", function()
-                      hl.dispatch(hl.dsp.exec_cmd("[workspace 6] steam"))
+                      hl.dispatch(hl.dsp.exec_cmd("[workspace ] steam"))
                       hl.dispatch(hl.dsp.submap("reset"))
                     end)
 
                     hl.bind("o", function()
-                      hl.dispatch(hl.dsp.exec_cmd("[workspace 7] obsidian"))
+                      hl.dispatch(hl.dsp.exec_cmd("[workspace ] obsidian"))
                       hl.dispatch(hl.dsp.submap("reset"))
                     end)
 
