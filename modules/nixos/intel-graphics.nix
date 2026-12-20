@@ -1,6 +1,6 @@
 {
-  flake.nixosModules.intel-graphics = { pkgs, ... }: {
-    boot.kernelPackages = pkgs.linuxPackages_latest;
+  flake.nixosModules.intel-graphics = { pkgs, lib, ... }: {
+    boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest; # Low priority in case of cachyos kernel is enabled
     hardware.enableRedistributableFirmware = true;
     hardware.graphics = {
       enable = true;
