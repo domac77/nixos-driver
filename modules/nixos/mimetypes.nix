@@ -1,8 +1,10 @@
 {
   flake.nixosModules.mimetypes = {
+    # TODO: Other modules should be responsible for this
     xdg.mime.defaultApplications = {
       "application/x-terminal-emulator" = [ "Alacritty.desktop" ];
       "application/xhtml+xml" = [ "firefox.desktop" ];
+      "application/x-gnome-saved-search" = [ "luciole.desktop" ];
       "application/pdf" = [ "org.pwmt.zathura.desktop" ];
       "image/apng" = [ "imv.desktop" ];
       "image/astc" = [ "imv.desktop" ];
@@ -105,6 +107,7 @@
       "image/x-xfig" = [ "imv.desktop" ];
       "image/x-xpixmap" = [ "imv.desktop" ];
       "image/x-xwindowdump" = [ "imv.desktop" ];
+      "inode/directory" = [ "luciole.desktop" ];
       "text/html" = [ "firefox.desktop" ];
       "video/3gpp" = [ "mpv.desktop" ];
       "video/3gpp2" = [ "mpv.desktop" ];

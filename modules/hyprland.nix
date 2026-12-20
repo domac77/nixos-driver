@@ -18,7 +18,6 @@
         grim
         imv
         pavucontrol
-        nemo
         playerctl
         obsidian
         slurp
