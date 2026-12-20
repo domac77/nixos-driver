@@ -1,4 +1,3 @@
-{ ... }:
 {
   flake.nixosModules.user-donny = { ... }: {
     users.users.donny = {

@@ -31,8 +31,9 @@
                 enabled = true;
               }
             ];
-            settings."aristides/udiskie".file_manager_cmd = "luciole";
           };
+
+          plugin_settings."aristides/udiskie".file_manager_cmd = "luciole";
 
           widget = {
             active_window.max_length = 520;
