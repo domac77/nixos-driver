@@ -1,7 +1,8 @@
 {
   flake.nixosModules.intel-graphics = { pkgs, lib, ... }: {
     boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest; # Low priority in case cachyos kernel is enabled
-    hardware.enableRedistributableFirmware = true;
+    hardware.enableRedistributableFirmware = true; # NOTE: DESKTOP GRAPHICS FAIL IF THIS IS DISABLED
+
     hardware.graphics = {
       enable = true;
       enable32Bit = true;
@@ -11,8 +12,6 @@
         vpl-gpu-rt
       ];
     };
-
-    services.xserver.videoDrivers = [ "modesetting" ];
 
     environment.sessionVariables = {
       LIBVA_DRIVER_NAME = "iHD";
