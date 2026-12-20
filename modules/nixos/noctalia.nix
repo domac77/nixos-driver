@@ -31,6 +31,7 @@
                 enabled = true;
               }
             ];
+            settings."aristides/udiskie".file_manager_cmd = "luciole";
           };
 
           widget = {
