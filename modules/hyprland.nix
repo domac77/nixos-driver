@@ -29,157 +29,160 @@
         enable = true;
         systemd.enable = false;
         settings =
-        let
-          inherit (lib.generators) mkLuaInline;
-          workspaceNames = [
-            "name:"
-            "name:"
-            "name:󰍩"
-            "name:󰑴"
-            "name:󰙽"
-            "name:"
-            "name:"
-            "name:"
-            "name:󰐕"
-          ];
-        in {
-          mod._var = "SUPER";
-          terminal._var = "alacritty";
-          fileManager._var = "dolphin";
-          # menu._var = "rofi -show drun";
-          ipc._var = "noctalia msg";
-
-          config = {
-            general = {
-              gaps_in = 3;
-              gaps_out = 5;
-
-              border_size = 2;
-
-              resize_on_border = false;
-              allow_tearing = false;
-              layout = "master";
-            };
-
-            decoration = {
-              rounding = 3;
-              rounding_power = 3;
-
-              active_opacity = 1.0;
-              inactive_opacity = 1.0;
-
-              shadow = {
-                enabled = true;
-                range = 4;
-                render_power = 3;
-              };
-
-              blur = {
-                enabled = true;
-                xray = true;
-                size = 3;
-                passes = 2;
-                vibrancy = 0.1696;
-              };
-            };
-
-            input = {
-              kb_layout = "us";
-              kb_variant = "";
-              kb_model = "";
-              kb_options = "";
-              kb_rules = "";
-
-              follow_mouse = 1;
-
-              sensitivity = 0;
-
-              touchpad = {
-                natural_scroll = false;
-              };
-
-              repeat_delay = 210;
-              repeat_rate = 110;
-            };
-
-            animations = {
-              enabled = true;
-            };
-
-            master = {
-              new_status = "master";
-              mfact = 0.5;
-            };
-
-            scrolling = {
-              fullscreen_on_one_column = true;
-            };
-
-            misc = {
-              force_default_wallpaper = 0;
-              disable_hyprland_logo = true;
-              enable_swallow = true;
-              swallow_regex = "^(Alacritty)$";
-            };
-          };
-
-          monitor = [
-            {
-              output = "";
-              mode = "preferred";
-              position = "auto";
-              scale = 1;
-            }
-          ];
-
-          on = {
-            _args = [
-              "hyprland.start"
-              (lib.generators.mkLuaInline ''
-                function()
-                  hl.exec_cmd("noctalia")
-                  hl.exec_cmd("[workspace  silent] obsidian")
-                  -- hl.exec_cmd("[workspace 󰐕 silent] discord")
-                  -- hl.dispatch(hl.dsp.focus({ workspace = "name:" }))
-                end
-              '')
+          let
+            inherit (lib.generators) mkLuaInline;
+            workspaceNames = [
+              "name:"
+              "name:"
+              "name:󰍩"
+              "name:󰑴"
+              "name:󰙽"
+              "name:"
+              "name:"
+              "name:"
+              "name:󰐕"
             ];
-          };
+          in
+          {
+            mod._var = "SUPER";
+            terminal._var = "alacritty";
+            fileManager._var = "dolphin";
+            # menu._var = "rofi -show drun";
+            ipc._var = "noctalia msg";
 
-          window_rule = {
-            match.class = "dev.noctalia.Noctalia";
-            float = true;
-            size = "monitor_w*0.5625 monitor_h*0.85";
-          };
+            config = {
+              general = {
+                gaps_in = 3;
+                gaps_out = 5;
 
-          workspace_rule = (builtins.map (workspace: {
-            inherit workspace;
-            persistent = true;
-            default = true;
-          }) (lib.lists.reverseList workspaceNames)) ++ [
-            {
-              workspace = "special:scratchpad";
-              default = false;
-              layout = "floating";
-            }
-          ];
+                border_size = 2;
 
-          layer_rule = [
-            {
-              name = "noctalia-no-anim";
-              match.namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$";
-              no_anim = true;
-            }
-            {
-              name = "noctalia-blur";
-              match.namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$";
-              ignore_alpha = 0.5;
-              blur = true;
-              blur_popups = true;
-            }
-          ];
+                resize_on_border = false;
+                allow_tearing = false;
+                layout = "master";
+              };
 
-          bind = [
+              decoration = {
+                rounding = 3;
+                rounding_power = 3;
+
+                active_opacity = 1.0;
+                inactive_opacity = 1.0;
+
+                shadow = {
+                  enabled = true;
+                  range = 4;
+                  render_power = 3;
+                };
+
+                blur = {
+                  enabled = true;
+                  xray = true;
+                  size = 3;
+                  passes = 2;
+                  vibrancy = 0.1696;
+                };
+              };
+
+              input = {
+                kb_layout = "us";
+                kb_variant = "";
+                kb_model = "";
+                kb_options = "";
+                kb_rules = "";
+
+                follow_mouse = 1;
+
+                sensitivity = 0;
+
+                touchpad = {
+                  natural_scroll = false;
+                };
+
+                repeat_delay = 210;
+                repeat_rate = 110;
+              };
+
+              animations = {
+                enabled = true;
+              };
+
+              master = {
+                new_status = "master";
+                mfact = 0.5;
+              };
+
+              scrolling = {
+                fullscreen_on_one_column = true;
+              };
+
+              misc = {
+                force_default_wallpaper = 0;
+                disable_hyprland_logo = true;
+                enable_swallow = true;
+                swallow_regex = "^(Alacritty)$";
+              };
+            };
+
+            monitor = [
+              {
+                output = "";
+                mode = "preferred";
+                position = "auto";
+                scale = 1;
+              }
+            ];
+
+            on = {
+              _args = [
+                "hyprland.start"
+                (lib.generators.mkLuaInline ''
+                  function()
+                    hl.exec_cmd("noctalia")
+                    hl.exec_cmd("[workspace  silent] obsidian")
+                    -- hl.exec_cmd("[workspace 󰐕 silent] discord")
+                    -- hl.dispatch(hl.dsp.focus({ workspace = "name:" }))
+                  end
+                '')
+              ];
+            };
+
+            window_rule = {
+              match.class = "dev.noctalia.Noctalia";
+              float = true;
+              size = "monitor_w*0.5625 monitor_h*0.85";
+            };
+
+            workspace_rule =
+              (builtins.map (workspace: {
+                inherit workspace;
+                persistent = true;
+                default = true;
+              }) (lib.lists.reverseList workspaceNames))
+              ++ [
+                {
+                  workspace = "special:scratchpad";
+                  default = false;
+                  layout = "floating";
+                }
+              ];
+
+            layer_rule = [
+              {
+                name = "noctalia-no-anim";
+                match.namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$";
+                no_anim = true;
+              }
+              {
+                name = "noctalia-blur";
+                match.namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$";
+                ignore_alpha = 0.5;
+                blur = true;
+                blur_popups = true;
+              }
+            ];
+
+            bind = [
               {
                 _args = [
                   (mkLuaInline "mod .. \" + RETURN\"")
@@ -437,79 +440,82 @@
               #     (mkLuaInline "hl.dsp.exec_cmd(\"killall waybar && waybar\")")
               #   ];
               # }
-            ] ++ (builtins.concatLists (lib.imap1 (i: v: [
+            ]
+            ++ (builtins.concatLists (
+              lib.imap1 (i: v: [
+                {
+                  _args = [
+                    (mkLuaInline "mod .. \" + ${toString i}\"")
+                    (mkLuaInline "hl.dsp.focus({ workspace = \"${v}\" })")
+                  ];
+                }
+                {
+                  _args = [
+                    (mkLuaInline "mod .. \" + SHIFT + \" .. ${toString i}")
+                    (mkLuaInline "hl.dsp.window.move({ workspace = \"${v}\", follow = false })")
+                  ];
+                }
+              ]) workspaceNames
+            ));
+
+            define_submap = [
               {
                 _args = [
-                  (mkLuaInline "mod .. \" + ${toString i}\"")
-                  (mkLuaInline "hl.dsp.focus({ workspace = \"${v}\" })")
+                  "resize"
+                  (mkLuaInline ''
+                    function()
+                      hl.bind("l", hl.dsp.window.resize({ x = 10, y = 0, relative = true }), { repeating = true })
+                      hl.bind("h", hl.dsp.window.resize({ x = -10, y = 0, relative = true }), { repeating = true })
+                      hl.bind("escape", hl.dsp.submap("reset"))
+                    end
+                  '')
                 ];
               }
               {
                 _args = [
-                  (mkLuaInline "mod .. \" + SHIFT + \" .. ${toString i}")
-                  (mkLuaInline "hl.dsp.window.move({ workspace = \"${v}\", follow = false })")
+                  "launch"
+                  (mkLuaInline ''
+                    function()
+                      hl.bind("b", function()
+                        hl.dispatch(hl.dsp.exec_cmd("qutebrowser"))
+                        hl.dispatch(hl.dsp.submap("reset"))
+                      end)
+
+                      hl.bind("d", function()
+                        hl.dispatch(hl.dsp.exec_cmd("discord"))
+                        hl.dispatch(hl.dsp.submap("reset"))
+                      end)
+
+                      hl.bind("g", function()
+                        hl.dispatch(hl.dsp.exec_cmd("[workspace ] steam"))
+                        hl.dispatch(hl.dsp.submap("reset"))
+                      end)
+
+                      hl.bind("o", function()
+                        hl.dispatch(hl.dsp.exec_cmd("[workspace ] obsidian"))
+                        hl.dispatch(hl.dsp.submap("reset"))
+                      end)
+
+                      hl.bind("p", function()
+                        hl.dispatch(hl.dsp.exec_cmd("firefox https://search.nixos.org/packages?channel=unstable"))
+                        hl.dispatch(hl.dsp.submap("reset"))
+                      end)
+
+                      hl.bind("s", function()
+                        hl.dispatch(hl.dsp.exec_cmd("firefox"))
+                        hl.dispatch(hl.dsp.submap("reset"))
+                      end)
+
+                      hl.bind("v", function()
+                        hl.dispatch(hl.dsp.exec_cmd("alacritty --command htop"))
+                        hl.dispatch(hl.dsp.submap("reset"))
+                      end)
+                    end
+                  '')
                 ];
               }
-            ]) workspaceNames));
-
-          define_submap = [
-            {
-              _args = [
-                "resize"
-                (mkLuaInline ''
-                  function()
-                    hl.bind("l", hl.dsp.window.resize({ x = 10, y = 0, relative = true }), { repeating = true })
-                    hl.bind("h", hl.dsp.window.resize({ x = -10, y = 0, relative = true }), { repeating = true })
-                    hl.bind("escape", hl.dsp.submap("reset"))
-                  end
-                '')
-              ];
-            }
-            {
-              _args = [
-                "launch"
-                (mkLuaInline ''
-                  function()
-                    hl.bind("b", function()
-                      hl.dispatch(hl.dsp.exec_cmd("qutebrowser"))
-                      hl.dispatch(hl.dsp.submap("reset"))
-                    end)
-
-                    hl.bind("d", function()
-                      hl.dispatch(hl.dsp.exec_cmd("discord"))
-                      hl.dispatch(hl.dsp.submap("reset"))
-                    end)
-
-                    hl.bind("g", function()
-                      hl.dispatch(hl.dsp.exec_cmd("[workspace ] steam"))
-                      hl.dispatch(hl.dsp.submap("reset"))
-                    end)
-
-                    hl.bind("o", function()
-                      hl.dispatch(hl.dsp.exec_cmd("[workspace ] obsidian"))
-                      hl.dispatch(hl.dsp.submap("reset"))
-                    end)
-
-                    hl.bind("p", function()
-                      hl.dispatch(hl.dsp.exec_cmd("firefox https://search.nixos.org/packages?channel=unstable"))
-                      hl.dispatch(hl.dsp.submap("reset"))
-                    end)
-
-                    hl.bind("s", function()
-                      hl.dispatch(hl.dsp.exec_cmd("firefox"))
-                      hl.dispatch(hl.dsp.submap("reset"))
-                    end)
-
-                    hl.bind("v", function()
-                      hl.dispatch(hl.dsp.exec_cmd("alacritty --command htop"))
-                      hl.dispatch(hl.dsp.submap("reset"))
-                    end)
-                  end
-                '')
-              ];
-            }
-          ];
-        };
+            ];
+          };
       };
     };
   };
