@@ -17,5 +17,7 @@
       home = "/home/donny";
       initialPassword = "dd";
     };
+
+    nix.settings.trusted-users = [ "donny" ];
   };
 }
