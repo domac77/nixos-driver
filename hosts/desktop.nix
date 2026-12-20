@@ -14,6 +14,7 @@
     self.nixosModules.mimetypes
     self.nixosModules.networking
     self.nixosModules.noctalia
+    self.nixosModules.nulls
     self.nixosModules.overlays
     self.nixosModules.printing
     self.nixosModules.recomp-launcher
