@@ -43,6 +43,7 @@
       self.homeModules.git
       self.homeModules.lazygit
       self.homeModules.lazyvim
+      self.homeModules.luciole
       # self.homeModules.mako
       self.homeModules.mpv
       self.homeModules.nixcord

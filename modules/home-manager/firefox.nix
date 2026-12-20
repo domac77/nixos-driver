@@ -345,6 +345,7 @@
           "browser.toolbars.bookmarks.visibility" = "never";
           "layout.css.devPixelsPerPx" = 0.75;
           "general.autoScroll" = true;
+          "dom.webgpu.enabled" = true;
         };
       };
     };

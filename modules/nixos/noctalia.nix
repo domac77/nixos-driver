@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.nixosModules.noctalia = { ... }: {
+  flake.nixosModules.noctalia = { pkgs, ... }: {
     imports = [
       inputs.noctalia.nixosModules.default
     ];
@@ -14,10 +14,37 @@
         inputs.noctalia.homeModules.default
       ];
 
+      home.packages = [ pkgs.udiskie ];
+
       programs.noctalia = {
         enable = true;
         settings = {
           accessibility.ui_scale = 0.85;
+
+          plugins = {
+            enabled = [ "aristides/udiskie" ];
+            source = [
+              {
+                name = "community";
+                kind = "path";
+                location = "${inputs.noctalia-community-plugins}";
+                enabled = true;
+              }
+            ];
+          };
+
+          widget = {
+            active_window.max_length = 520;
+            clock.format = "{:%-I:%M %p}";
+            udiskie = {
+              type = "aristides/udiskie:status";
+              show_glyph = true;
+            };
+            workspaces = {
+              style = "regular";
+            };
+          };
+
           bar = {
             order = [ "main" ];
             main = {
@@ -38,20 +65,13 @@
                 "tray"
                 "notifications"
                 "clipboard"
+                "udiskie"
                 "network"
                 "bluetooth"
                 "volume"
                 "control-center"
                 "session"
               ];
-            };
-          };
-
-          widget = {
-            active_window.max_length = 520;
-            clock.format = "{:%-I:%M %p}";
-            workspaces = {
-              style = "regular";
             };
           };
         };
