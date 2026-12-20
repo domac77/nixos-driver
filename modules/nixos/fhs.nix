@@ -6,11 +6,11 @@
         let
           base = appimageTools.defaultFhsEnvArgs;
         in
-        buildFHSUserEnv (
+        buildFHSEnv (
           base
           // {
             name = "fhs";
-            targetPkgs = pkgs: (base.targetPkgs pkgs) ++ [ pkgs.pkg-config ];
+            targetPkgs = pkgs: (base.targetPkgs pkgs) ++ [ pkg-config ];
             profile = "export FHS=1";
             runScript = "zsh";
             extraOutputsToInstall = [ "dev" ];
