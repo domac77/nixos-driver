@@ -16,7 +16,7 @@
           };
           general.autostart = [ "noctalia" ];
 
-          output.DP-1.workspaces = [
+          output.DP-2.workspaces = [
             ""
             ""
             "󰍩"
