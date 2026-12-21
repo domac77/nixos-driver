@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.homeModules.lazyvim = {
+  flake.homeModules.lazyvim = { pkgs, ... }: {
     imports = [
       inputs.lazyvim.homeManagerModules.default
     ];
@@ -10,6 +10,11 @@
         lang.nix.enable = true;
         lang.rust.enable = true;
       };
+      extraPackages = with pkgs; [
+        nil
+        nixfmt
+        statix
+      ];
     };
   };
 }
