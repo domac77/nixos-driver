@@ -1,4 +1,4 @@
-{ pkgs, self, ... }: {
+{ self, ... }: {
   imports = [
     self.nixosModules.user-donny
     self.nixosModules.audio
