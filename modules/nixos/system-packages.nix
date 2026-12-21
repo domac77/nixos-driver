@@ -2,6 +2,7 @@
   flake.nixosModules.system-packages = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       curl
+      fd
       gcc
       git
       gnupg
@@ -10,6 +11,7 @@
       neovim
       nix-prefetch-git
       python3
+      ripgrep
       tree
       wget
     ];
