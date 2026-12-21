@@ -8,9 +8,12 @@
     nur.url = "github:nix-community/nur";
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
-    noctalia.url = "github:noctalia-dev/noctalia/cachix";
     preservation.url = "github:nix-community/preservation";
-    recomp-launcher.url = "github:elripalda/RecompLauncher";
+
+    # Noctalia shell
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    luciole.url = "github:noctalia-dev/luciole/cachix";
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
     devshell = {
       url = "github:numtide/devshell";
@@ -37,11 +40,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    luciole = {
-      url = "github:noctalia-dev/luciole";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     musnix = {
       url = "github:musnix/musnix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -54,6 +52,11 @@
 
     pi = {
       url = "github:lukasl-dev/pi.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    recomp-launcher = {
+      url = "github:elripalda/RecompLauncher";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

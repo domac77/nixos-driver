@@ -22,6 +22,7 @@
     self.nixosModules.steam
     self.nixosModules.system-packages
     self.nixosModules.systemd-boot
+    self.nixosModules.umbriel
     self.nixosModules.xe-serve
 
     # self.nixosModules.gruvbox
