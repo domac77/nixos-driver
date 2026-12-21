@@ -1,4 +1,3 @@
-{ ... }:
 {
   flake.nixosModules.xe-serve = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
