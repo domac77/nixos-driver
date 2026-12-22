@@ -13,6 +13,8 @@ Manages system services, packages, and dotfiles.
 - Boot into a Live ISO and connect to wifi
 - Open a terminal, run the commands
 
+- **IMPORTANT: User has to be in the 'nix.settings.trusted-users' list to use the binary cache** 
+
 ```console
 $ sudo nix --extra-experimental-features "nix-command flakes" \
     run github:nix-community/disko/latest --\
