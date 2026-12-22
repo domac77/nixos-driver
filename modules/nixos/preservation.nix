@@ -76,6 +76,7 @@
             "models"
             ".gnupg"
             ".ssh"
+            ".steam"
             ".vst"
             ".wine"
             ".config/mozilla"
