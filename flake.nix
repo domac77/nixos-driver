@@ -8,7 +8,6 @@
     nur.url = "github:nix-community/nur";
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     nix-flatpak.url = "github:gmodena/nix-flatpak";
-    preservation.url = "github:nix-community/preservation";
 
     # Noctalia shell
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
@@ -33,6 +32,12 @@
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    impermanence = {
+      url = "github:nix-community/impermanence";
+      inputs.nixpkgs.follows = "";
+      inputs.home-manager.follows = "";
     };
 
     lazyvim = {

@@ -1,0 +1,67 @@
+{ self, ... }: {
+  imports = [
+    self.nixosModules.user-donny
+    self.nixosModules.audio
+    self.nixosModules.audio-prod
+    self.nixosModules.bluetooth
+    self.nixosModules.cachyos-kernel
+    self.nixosModules.experimental-features
+    self.nixosModules.fhs
+    self.nixosModules.flatpak
+    self.nixosModules.hyprland
+    self.nixosModules.intel-graphics
+    self.nixosModules.impermanence
+    self.nixosModules.keyd
+    self.nixosModules.locale
+    self.nixosModules.mimetypes
+    self.nixosModules.networking
+    self.nixosModules.noctalia
+    self.nixosModules.nulls
+    self.nixosModules.overlays
+    self.nixosModules.printing
+    self.nixosModules.recomp-launcher
+    self.nixosModules.searx
+    self.nixosModules.steam
+    self.nixosModules.system-packages
+    self.nixosModules.systemd-boot
+    self.nixosModules.umbriel
+    self.nixosModules.xe-serve
+
+    # self.nixosModules.gruvbox
+    self.nixosModules.catppuccin
+  ];
+
+  networking.hostName = "nixos";
+  nixpkgs.config.allowUnfree = true;
+  services.udisks2.enable = true;
+  services.syncthing.enable = true;
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+
+    users.donny.imports = [
+      self.homeModules.alacritty
+      self.homeModules.firefox
+      self.homeModules.git
+      self.homeModules.lazygit
+      self.homeModules.lazyvim
+      self.homeModules.luciole
+      # self.homeModules.mako
+      self.homeModules.mpv
+      self.homeModules.nixcord
+      self.homeModules.nushell
+      self.homeModules.pi
+      # self.homeModules.rofi
+      self.homeModules.swayosd
+      self.homeModules.tmux
+      self.homeModules.user
+      # self.homeModules.waybar
+      self.homeModules.yazi
+      self.homeModules.zathura
+      self.homeModules.zsh
+    ];
+  };
+
+  system.stateVersion = "27.05";
+}

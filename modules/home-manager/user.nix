@@ -7,7 +7,7 @@
     };
 
     home.activation.createModelsDir = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      mkdir -p ${config.home.homeDirectory}/models
+      mkdir -p ${config.home.homeDirectory}/models ${config.home.homeDirectory}/games
     '';
 
     xdg.userDirs = {
