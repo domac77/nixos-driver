@@ -1,6 +1,7 @@
 {
   flake.nixosModules.xe-serve = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
+      huggingface-cli
       (callPackage ../../pkgs/xe-serve.nix { })
       (writeShellScriptBin "servelocalqwencoder" ''
         # missing=
