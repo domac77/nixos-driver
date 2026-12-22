@@ -7,7 +7,7 @@
     import-tree.url = "github:denful/import-tree";
     nur.url = "github:nix-community/nur";
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+    nix-flatpak.url = "github:gmodena/nix-flatpak";
     preservation.url = "github:nix-community/preservation";
 
     # Noctalia shell

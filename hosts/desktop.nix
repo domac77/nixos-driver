@@ -7,6 +7,7 @@
     self.nixosModules.cachyos-kernel
     self.nixosModules.experimental-features
     self.nixosModules.fhs
+    self.nixosModules.flatpak
     self.nixosModules.hyprland
     self.nixosModules.intel-graphics
     self.nixosModules.keyd
@@ -32,7 +33,6 @@
   networking.hostName = "nixos";
   nixpkgs.config.allowUnfree = true;
   services.udisks2.enable = true;
-  services.flatpak.enable = true;
   services.syncthing.enable = true;
 
   home-manager = {
