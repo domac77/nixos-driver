@@ -122,7 +122,7 @@
       systems = [ "x86_64-linux" ];
 
       flake = {
-        nixosConfigurations = nixpkgs.lib.genAttrs [ "desktop" "vm" ] (
+        nixosConfigurations = nixpkgs.lib.genAttrs [ "desktop" "desktop-ephemeral" "vm" ] (
           name:
           nixpkgs.lib.nixosSystem {
             system = "x86_64-linux";
