@@ -157,6 +157,9 @@
             "Mod+Shift+K" = "window-move-up";
             "Mod+Shift+L" = "column-move-right";
 
+            "Mod+Ctrl+H" = "column-focus-first";
+            "Mod+Ctrl+L" = "column-focus-last";
+
             "Mod+Shift+Space" = {
               action = "window-toggle-floating";
               repeat = false;
