@@ -201,6 +201,8 @@
             "Mod+Period" = "window-consume-right";
             "Mod+Ctrl+Comma" = "window-consume-from-left";
             "Mod+Ctrl+Period" = "window-consume-from-right";
+            "Mod+Shift+Comma" = "window-consume-or-expel-left";
+            "Mod+Shift+Period" = "window-consume-or-expel-right";
 
             "Mod+W" = {
               action = "column-toggle-tabbed";
