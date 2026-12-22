@@ -79,6 +79,10 @@
               default_focused = false;
               default_pinned = true;
             }
+            {
+              match.title = "^REAPER";
+              default_maximize = true;
+            }
           ];
 
           layer_rule = [

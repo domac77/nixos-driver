@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.user-donny = { ... }: {
+  flake.nixosModules.user-donny = {
     users.users.donny = {
       isNormalUser = true;
       extraGroups = [
