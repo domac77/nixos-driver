@@ -1,4 +1,4 @@
-{ self, ... }: {
+{ pkgs, self, ... }: {
   imports = [
     self.nixosModules.user-donny
     self.nixosModules.audio
@@ -35,6 +35,7 @@
   nixpkgs.config.allowUnfree = true;
   services.udisks2.enable = true;
   services.syncthing.enable = true;
+  hardware.graphics.extraPackages = [ pkgs.level-zero ];
 
   home-manager = {
     useGlobalPkgs = true;
