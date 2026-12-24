@@ -72,6 +72,7 @@
           ".ssh"
           ".steam"
           ".vst"
+          ".vst3"
           ".wine"
           ".config/mozilla"
           ".config/obsidian"
