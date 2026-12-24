@@ -78,7 +78,6 @@
           ".config/obs-studio"
           "~/.config/REAPER"
           ".config/syncthing"
-          ".local/bin/xe-serve"
           ".local/share/com.recomplauncher.app"
           ".local/share/direnv"
           ".local/share/flatpak"
