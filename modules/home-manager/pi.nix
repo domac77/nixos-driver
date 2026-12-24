@@ -16,7 +16,7 @@
             baseUrl = "http://127.0.0.1:8000/v1";
             api = "openai-completions";
             apiKey = "xe-serve";
-            models = [ { id = "Qwen4-35B-A3B-XeBit4.3"; } ];
+            models = [ { id = "Xe-Serve"; } ];
           };
         };
       };
