@@ -37,6 +37,10 @@
 
           widget = {
             active_window.max_length = 520;
+            audio_visualizer = {
+              centered = false;
+              width = 112;
+            };
             clock.format = "{:%-I:%M %p}";
             udiskie = {
               type = "aristides/udiskie:status";
@@ -52,6 +56,9 @@
             main = {
               thickness = 25;
               label_source = "name";
+              concave_edge_corners = false;
+              margin_edge = 7;
+              margin_ends = 8;
               font_family = "JetBrainsMono Nerd Font";
               scale = 0.85;
               background_opacity = 0.7;
@@ -63,7 +70,7 @@
               ];
               center = [ "workspaces" ];
               end = [
-                "media"
+                "audio_visualizer"
                 "tray"
                 "notifications"
                 "clipboard"
