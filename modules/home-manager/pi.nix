@@ -3,6 +3,8 @@
   flake.homeModules.pi = { pkgs, ... }: {
     imports = [ inputs.pi.homeModules.default ];
 
+    home.packages = [ pkgs.nodejs ];
+
     programs.pi.coding-agent = {
       enable = true;
       # Model served by the `servelocalqwencoder` script (xe-serve on
@@ -16,6 +18,16 @@
             apiKey = "xe-serve";
             models = [ { id = "Qwen4-35B-A3B-XeBit4.3"; } ];
           };
+        };
+      };
+      mcp.mcpServers = {
+        searxng = {
+          command = "npx";
+          args = [
+            "-y"
+            "mcp-searxng"
+          ];
+          env.SEARXNG_URL = "http://localhost:8080";
         };
       };
     };
