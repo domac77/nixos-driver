@@ -37,6 +37,7 @@
   services.udisks2.enable = true;
   services.syncthing.enable = true;
   hardware.graphics.extraPackages = [ pkgs.level-zero ];
+  security.sudo.extraConfig = "Defaults lecture=never";
 
   home-manager = {
     useGlobalPkgs = true;
