@@ -26,6 +26,7 @@
     self.nixosModules.systemd-boot
     self.nixosModules.umbriel
     # self.nixosModules.xe-serve
+    self.nixosModules.wine
 
     # self.nixosModules.gruvbox
     self.nixosModules.catppuccin
