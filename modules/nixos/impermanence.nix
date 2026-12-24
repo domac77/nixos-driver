@@ -77,6 +77,7 @@
           ".config/obsidian"
           ".config/obs-studio"
           ".config/syncthing"
+          ".local/bin/xe-serve"
           ".local/share/com.recomplauncher.app"
           ".local/share/direnv"
           ".local/share/flatpak"
