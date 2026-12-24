@@ -11,8 +11,12 @@
 
         settings = {
           layout = {
-            mode = "scrolling";
+            mode = "master";
             scrolling.default_extent_fraction = 0.5;
+            master = {
+              default_width_fraction = 0.5;
+              new_becomes_master = true;
+            };
           };
           general.autostart = [ "noctalia" ];
 
@@ -156,10 +160,10 @@
             "Mod+K" = "window-focus-up";
             "Mod+L" = "window-focus-right";
 
-            "Mod+Shift+H" = "column-move-left";
-            "Mod+Shift+J" = "window-move-down";
-            "Mod+Shift+K" = "window-move-up";
-            "Mod+Shift+L" = "column-move-right";
+            "Mod+Shift+H" = "window-swap-left";
+            "Mod+Shift+J" = "window-swap-down";
+            "Mod+Shift+K" = "window-swap-up";
+            "Mod+Shift+L" = "window-swap-right";
 
             "Mod+Ctrl+H" = "column-focus-first";
             "Mod+Ctrl+L" = "column-focus-last";
