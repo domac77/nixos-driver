@@ -76,7 +76,7 @@
           ".config/mozilla"
           ".config/obsidian"
           ".config/obs-studio"
-          "~/.config/REAPER"
+          ".config/REAPER"
           ".config/syncthing"
           ".local/share/com.recomplauncher.app"
           ".local/share/direnv"
