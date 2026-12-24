@@ -42,6 +42,7 @@
               width = 112;
             };
             clock.format = "{:%-I:%M %p}";
+            network.show_label = false;
             udiskie = {
               type = "aristides/udiskie:status";
               show_glyph = true;
@@ -71,13 +72,13 @@
               center = [ "workspaces" ];
               end = [
                 "audio_visualizer"
+                "volume"
                 "tray"
                 "notifications"
                 "clipboard"
                 "udiskie"
                 "network"
                 "bluetooth"
-                "volume"
                 "control-center"
                 "session"
               ];
