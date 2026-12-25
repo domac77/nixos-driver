@@ -36,6 +36,7 @@
   nixpkgs.config.allowUnfree = true;
   services.udisks2.enable = true;
   services.syncthing.enable = true;
+  services.gnome.gnome-keyring.enable = true;
   hardware.graphics.extraPackages = [ pkgs.level-zero ];
   security.sudo.extraConfig = "Defaults lecture=never";
 
