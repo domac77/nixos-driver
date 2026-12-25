@@ -13,7 +13,9 @@
       python3
       ripgrep
       tree
+      unzip
       wget
+      zip
     ];
   };
 }
