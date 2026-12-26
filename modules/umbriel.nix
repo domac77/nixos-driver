@@ -289,6 +289,11 @@
               submap = "reset";
             };
 
+            "submap[launch],K" = {
+              action = "spawn keepassxc";
+              submap = "reset";
+            };
+
             "submap[launch],O" = {
               action = "spawn obsidian";
               submap = "reset";
