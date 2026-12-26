@@ -299,6 +299,11 @@
               submap = "reset";
             };
 
+            "submap[launch],R" = {
+              action = "spawn reaper";
+              submap = "reset";
+            };
+
             "submap[launch],S" = {
               action = "spawn firefox";
               submap = "reset";
