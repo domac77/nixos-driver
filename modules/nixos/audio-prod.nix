@@ -12,6 +12,7 @@
       vital
       yabridge
       yabridgectl
+      zenity
     ];
   };
 }
