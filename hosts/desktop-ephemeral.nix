@@ -47,7 +47,10 @@
     useUserPackages = true;
 
     users.donny = {
-      home.packages = [ pkgs.keepassxc ];
+      home.packages = with pkgs; [
+        keepassxc
+        qbittorrent
+      ];
       imports = [
         self.homeModules.alacritty
         self.homeModules.firefox
