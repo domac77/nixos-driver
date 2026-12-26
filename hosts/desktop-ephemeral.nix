@@ -47,6 +47,7 @@
     users.donny.imports = [
       self.homeModules.alacritty
       self.homeModules.firefox
+      self.homeModules.gimp
       self.homeModules.git
       self.homeModules.lazygit
       self.homeModules.lazyvim

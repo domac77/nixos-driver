@@ -7,6 +7,7 @@
         name = "donny";
         isDefault = true;
         search = {
+          force = true;
           default = "searxng";
           engines = {
             searxng = {
