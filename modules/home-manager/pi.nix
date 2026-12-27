@@ -27,7 +27,7 @@
             "-y"
             "mcp-searxng"
           ];
-          env.SEARXNG_URL = "http://localhost:8080";
+          env.SEARXNG_URL = "http://127.0.0.1:8080";
         };
       };
     };
