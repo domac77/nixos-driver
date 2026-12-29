@@ -73,9 +73,8 @@
       home.packages = with pkgs; [
         keepassxc
         qbittorrent
+        syncthing
       ];
-
-      services.syncthing.enable = true;
     };
   };
 
