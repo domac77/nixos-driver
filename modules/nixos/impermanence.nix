@@ -80,6 +80,7 @@
           ".config/REAPER"
           ".config/syncthing"
           ".config/qBittorrent"
+          ".local/share/Anki2"
           ".local/share/com.recomplauncher.app"
           ".local/share/direnv"
           ".local/share/flatpak"
