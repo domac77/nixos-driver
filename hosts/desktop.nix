@@ -1,4 +1,4 @@
-{ self, ... }: {
+{ pkgs, self, ... }: {
   imports = [
     self.nixosModules.user-donny
     self.nixosModules.audio
@@ -40,27 +40,37 @@
     useGlobalPkgs = true;
     useUserPackages = true;
 
-    users.donny.imports = [
-      self.homeModules.alacritty
-      self.homeModules.firefox
-      self.homeModules.git
-      self.homeModules.lazygit
-      self.homeModules.lazyvim
-      self.homeModules.luciole
-      # self.homeModules.mako
-      self.homeModules.mpv
-      self.homeModules.nixcord
-      self.homeModules.nushell
-      self.homeModules.pi
-      # self.homeModules.rofi
-      self.homeModules.swayosd
-      self.homeModules.tmux
-      self.homeModules.user
-      # self.homeModules.waybar
-      self.homeModules.yazi
-      self.homeModules.zathura
-      self.homeModules.zsh
-    ];
+    users.donny = {
+      imports = [
+        self.homeModules.alacritty
+        self.homeModules.firefox
+        self.homeModules.gimp
+        self.homeModules.git
+        self.homeModules.lazygit
+        self.homeModules.lazyvim
+        self.homeModules.luciole
+        # self.homeModules.mako
+        self.homeModules.mpv
+        self.homeModules.nixcord
+        self.homeModules.nushell
+        self.homeModules.pi
+        # self.homeModules.rofi
+        self.homeModules.swayosd
+        self.homeModules.tmux
+        self.homeModules.user
+        # self.homeModules.waybar
+        self.homeModules.yazi
+        self.homeModules.zathura
+        self.homeModules.zsh
+      ];
+
+      home.packages = with pkgs; [
+        keepassxc
+        qbittorrent
+      ];
+
+      services.syncthing.enable = true;
+    };
   };
 
   system.stateVersion = "27.05";

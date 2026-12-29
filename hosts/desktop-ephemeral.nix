@@ -39,7 +39,6 @@
   security.sudo.extraConfig = "Defaults lecture=never";
   services = {
     udisks2.enable = true;
-    syncthing.enable = true;
     gnome.gnome-keyring.enable = true;
   };
 
@@ -48,10 +47,6 @@
     useUserPackages = true;
 
     users.donny = {
-      home.packages = with pkgs; [
-        keepassxc
-        qbittorrent
-      ];
       imports = [
         self.homeModules.alacritty
         self.homeModules.firefox
@@ -74,6 +69,13 @@
         self.homeModules.zathura
         self.homeModules.zsh
       ];
+
+      home.packages = with pkgs; [
+        keepassxc
+        qbittorrent
+      ];
+
+      services.syncthing.enable = true;
     };
   };
 
