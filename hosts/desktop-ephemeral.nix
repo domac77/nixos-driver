@@ -12,6 +12,7 @@
     self.nixosModules.intel-graphics
     self.nixosModules.impermanence
     self.nixosModules.keyd
+    # self.nixosModules.llama
     self.nixosModules.locale
     self.nixosModules.mimetypes
     self.nixosModules.networking
