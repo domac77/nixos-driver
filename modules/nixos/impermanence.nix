@@ -90,6 +90,7 @@
           ".local/share/Steam"
           ".local/state/noctalia"
           ".local/state/nvim"
+          ".local/state/syncthing"
           ".var/app"
         ];
 
