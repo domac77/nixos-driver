@@ -133,7 +133,15 @@
             };
 
             focus.follows_mouse = "sloppy";
-            cursor.warp_on_open = true;
+            cursor =
+              let
+                inherit (config.stylix) cursor;
+              in
+              {
+                inherit (cursor) size;
+                theme = cursor.name;
+                warp_on_open = true;
+              };
           };
           keybinds = {
             "Mod+Return" = {
