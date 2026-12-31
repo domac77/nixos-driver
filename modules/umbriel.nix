@@ -132,7 +132,7 @@
 
           input = {
             keyboard = {
-              repeat_rate = 110;
+              repeat_rate = 100;
               repeat_delay = 210;
             };
 
