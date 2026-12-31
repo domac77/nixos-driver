@@ -207,7 +207,7 @@
             };
 
             "Mod+Alt+F" = {
-              action = "window-toggle-windows-fullscreen";
+              action = "window-toggle-windowed-fullscreen";
               repeat = false;
             };
 
