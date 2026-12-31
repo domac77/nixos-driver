@@ -67,6 +67,7 @@
       stylix = {
         enable = true;
         targets = {
+          gtksourceview.enable = false;
           firefox = {
             profileNames = [ "donny" ];
             colorTheme.enable = true;
