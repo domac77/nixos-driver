@@ -19,7 +19,11 @@
               new_becomes_master = true;
             };
           };
-          general.autostart = [ "noctalia" ];
+
+          general = {
+            autostart = [ "noctalia" ];
+            show_cheatsheet = false;
+          };
 
           output.DP-2.workspaces = [
             ""
@@ -367,6 +371,11 @@
             "XF86MonBrightnessDown" = {
               action = "spawn noctalia msg brightness-down";
               allow_when_locked = true;
+            };
+
+            "Mod+Alt+C" = {
+              action = "cheatsheet-toggle";
+              repeat = false;
             };
           };
         };
