@@ -85,6 +85,7 @@
           ".local/share/direnv"
           ".local/share/discord-phoenix"
           ".local/share/flatpak"
+          ".local/share/keyrings"
           ".local/share/nix"
           ".local/share/xe-serve"
           ".local/share/qBittorrent"
