@@ -82,6 +82,7 @@
           ".config/syncthing"
           ".config/qBittorrent"
           ".local/share/Anki2"
+          ".local/share/applications"
           ".local/share/com.recomplauncher.app"
           ".local/share/direnv"
           ".local/share/discord-phoenix"
