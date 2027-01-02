@@ -74,6 +74,7 @@
           ".vst"
           ".vst3"
           ".wine"
+          ".config/GIMP"
           ".config/mozilla"
           ".config/obsidian"
           ".config/obs-studio"
