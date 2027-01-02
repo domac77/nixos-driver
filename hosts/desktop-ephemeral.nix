@@ -49,6 +49,7 @@
     users.donny = {
       imports = [
         self.homeModules.alacritty
+        self.homeModules.direnv
         self.homeModules.firefox
         self.homeModules.gimp
         self.homeModules.git
